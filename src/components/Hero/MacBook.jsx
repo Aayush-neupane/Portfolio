@@ -278,7 +278,7 @@ export default function MacBook({
     const onEntered = () => setBooted(true);
     window.addEventListener('an:entered', onEntered);
     /* a route swap or a cached boot can skip the event; never stall for it */
-    const fallback = setTimeout(() => setBooted(true), 8000);
+    const fallback = setTimeout(() => setBooted(true), fastIntro ? 2000 : 8000);
     return () => {
       window.removeEventListener('an:entered', onEntered);
       clearTimeout(fallback);

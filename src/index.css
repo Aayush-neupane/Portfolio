@@ -2056,7 +2056,11 @@ html.light .tone::after {
 /* Safari before 16 has no cqw units: every laptop measurement collapses, so
  * give it a px-sized version of the same machine. */
 @supports not (width: 1cqw) {
-  .hero-laptop { --lap-depth: 4px; --lap-base-h: 180px; }
+  .hero-laptop {
+    --lap-depth: 4px;
+    --lap-base-h: 180px;
+    transform: rotateX(-24deg) rotateY(-8deg) translateY(6px);
+  }
   .hero-laptop-lid { padding: 3px 4px 4px; border-radius: 12px; }
   .hero-laptop-base { height: 180px; }
   .hero-laptop-well { padding: 5px 6px; }

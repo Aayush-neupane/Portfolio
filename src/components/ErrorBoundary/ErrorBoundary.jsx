@@ -31,6 +31,11 @@ export default class ErrorBoundary extends Component {
             The page hit a snag while changing views. Reloading brings everything
             back.
           </p>
+          {this.state.error ? (
+            <pre className="mt-4 max-h-40 overflow-auto rounded bg-black/40 p-3 text-left text-xs text-red-300">
+              {String(this.state.error?.message || this.state.error)}
+            </pre>
+          ) : null}
           <button
             type="button"
             onClick={() => window.location.reload()}

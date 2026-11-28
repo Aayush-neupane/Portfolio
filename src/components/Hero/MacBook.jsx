@@ -250,7 +250,9 @@ export default function MacBook({
    * settling down, the welcome typed once and kept, then facts on a second
    * line that keeps typing and erasing itself */
   const WELCOME = "Welcome to Aayush's Portfolio";
-  const [stage, setStage] = useState('wallpaper');
+  // On touch devices the loader is effectively skipped, so start the intro
+  // immediately instead of waiting for a boot event that may never arrive.
+  const [stage, setStage] = useState(fastIntro ? 'hello' : 'wallpaper');
   const [welcomeText, setWelcomeText] = useState('');
   const [factsText, setFactsText] = useState('');
   const [chromeShown, setChromeShown] = useState(false);
@@ -271,7 +273,7 @@ export default function MacBook({
   /* The curtain tells us when the page is actually on screen, so the drawn
    * hello is never wasted behind the loader. */
   const [booted, setBooted] = useState(
-    () => typeof document !== 'undefined' && document.documentElement.dataset.entered === '1'
+    () => typeof document !== 'undefined' && (document.documentElement.dataset.entered === '1' || fastIntro)
   );
   useEffect(() => {
     if (booted) return undefined;

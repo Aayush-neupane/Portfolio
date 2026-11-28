@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Briefcase, Clock, Layers, MessageCircle, Rocket, Sparkles, Terminal } from 'lucide-react';
 import { HELLO_PATH } from './HelloPath.js';
+import { withBase } from '../../utils/paths.js';
 
 const ICONS = { ship: Rocket, build: Layers, now: Clock, work: Briefcase, term: Terminal, aurora: Sparkles };
 
@@ -25,7 +26,6 @@ const timeNow = () =>
   new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true });
 
 /* bumped so a '0' written by an older build cannot leave the lid shut */
-const LAP_OPEN_KEY = 'lap-open-2';
 
 /* A real keycap layout: every key is its own button, and the widths add up per
  * row so the block keeps the staggered look of an actual MacBook keyboard. */
@@ -118,24 +118,22 @@ function Keycap({ k, lit, pressed, onPress }) {
   );
 }
 
-function WindowBar({ title, count, onClose, onNext, onZoom }) {
+function WindowBar({ title, count, onClose, onNext, onZoom, onLidClose }) {
   return (
-    <div className="hero-window-bar">
+    <div className="hero-window-bar" onClick={onLidClose} title="Close laptop lid">
       <span className="hero-window-lights">
-        <button type="button" className="is-close" aria-label="Close the window" title="Close" onClick={onClose}>
+        <button type="button" className="is-close" aria-label="Close the window" title="Close" onClick={(e) => { e.stopPropagation(); onClose(); }}>
           <i />
         </button>
-        <button type="button" className="is-next" aria-label="Next window" title="Next" onClick={onNext}>
+        <button type="button" className="is-next" aria-label="Next window" title="Next" onClick={(e) => { e.stopPropagation(); onNext(); }}>
           <i />
         </button>
-        <button type="button" className="is-zoom" aria-label="Zoom the window" title="Zoom" onClick={onZoom}>
+        <button type="button" className="is-zoom" aria-label="Zoom the window" title="Zoom" onClick={(e) => { e.stopPropagation(); onZoom(); }}>
           <i />
         </button>
       </span>
       <span className="hero-window-title">{title}</span>
-      <span aria-hidden="true" className="hero-window-count">
-        {count}
-      </span>
+      <span aria-hidden="true" className="hero-window-count">{count}</span>
     </div>
   );
 }
@@ -148,7 +146,7 @@ function WindowBar({ title, count, onClose, onNext, onZoom }) {
  *
  * It opens and shuts: the lid folds down onto the deck, its aluminium back
  * (with the site mark on it) becomes the top face, and clicking that lid or
- * the latch below brings it back up. The screen runs three data windows plus
+ * the menu/window bar closes it. The screen runs three data windows plus
  * a terminal, the window lights close/step/zoom, and the dock switches apps.
  * The keycaps are real buttons: they type into that terminal, return runs the
  * command, the arrows walk the history, caps lock really locks.
@@ -219,14 +217,7 @@ export default function MacBook({
   );
 
   const [view, setView] = useState('desktop');
-  const [open, setOpen] = useState(() => {
-    try {
-      const v = localStorage.getItem(LAP_OPEN_KEY);
-      return v === null ? false : v === '1';
-    } catch {
-      return false;
-    }
-  });
+  const [open, setOpen] = useState(false);
 
   const [win, setWin] = useState('open');
   const [zoom, setZoom] = useState(false);
@@ -245,43 +236,137 @@ export default function MacBook({
   const [typing, setTyping] = useState(false);
   const chatRef = useRef(null);
   const chatBodyRef = useRef(null);
-  /* the desktop introduces itself in order: bare wallpaper, a drawn hello,
-   * a typed welcome, then the apps */
-  const WELCOME = 'Welcome to Aayush\'s Portfolio';
+  /* the desktop introduces itself in order: bare wallpaper, the drawn hello
+   * settling down, the welcome typed once and kept, then facts on a second
+   * line that keeps typing and erasing itself */
+  const WELCOME = "Welcome to Aayush's Portfolio";
   const [stage, setStage] = useState('wallpaper');
   const [welcomeText, setWelcomeText] = useState('');
+  const [factsText, setFactsText] = useState('');
+  const [chromeShown, setChromeShown] = useState(false);
   const [appGrid, setAppGrid] = useState(false);
+  /* one fact at a time: type it, hold, erase, then the next */
+  const phrases = useMemo(
+    () => [
+      'Full-stack developer in Jhapa, Nepal',
+      'React · TypeScript · Tailwind',
+      'Games with Unity and C#',
+      available ? 'Open for freelance work' : 'Fully booked right now',
+      `Usually replies in ${reply}`,
+    ],
+    [available, reply]
+  );
+  const phrasesRef = useRef(phrases);
+  phrasesRef.current = phrases;
+  /* The curtain tells us when the page is actually on screen, so the drawn
+   * hello is never wasted behind the loader. */
+  const [booted, setBooted] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.dataset.entered === '1'
+  );
   useEffect(() => {
-    if (stage !== 'wallpaper') return undefined;
-    const t = setTimeout(() => setStage('hello'), 1100);
+    if (booted) return undefined;
+    const onEntered = () => setBooted(true);
+    window.addEventListener('an:entered', onEntered);
+    /* a route swap or a cached boot can skip the event; never stall for it */
+    const fallback = setTimeout(() => setBooted(true), 8000);
+    return () => {
+      window.removeEventListener('an:entered', onEntered);
+      clearTimeout(fallback);
+    };
+  }, [booted]);
+  useEffect(() => {
+    if (!booted || stage !== 'wallpaper') return undefined;
+    const t = setTimeout(() => setStage('hello'), 900);
     return () => clearTimeout(t);
-  }, [stage]);
+  }, [booted, stage]);
   useEffect(() => {
     if (stage !== 'hello') return undefined;
-    const t = setTimeout(() => setStage('welcome'), 3400);
+    /* the draw takes 2.2s; lift as it lands instead of leaving a dead beat */
+    const t = setTimeout(() => setStage('welcome'), 2600);
     return () => clearTimeout(t);
   }, [stage]);
   useEffect(() => {
+    const el = laptopRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([entry]) => {
+      visibleRef.current = entry.isIntersecting;
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  /* The greeting loop, and the one moment the desktop chrome appears: as the
+   * first line lands. Nothing is opened for the visitor — the screen stays on
+   * the wallpaper and the text keeps cycling until they pick an app. */
+  useEffect(() => {
     if (stage !== 'welcome') return undefined;
+    let alive = true;
+    let timer = 0;
+    let index = 0;
     let i = 0;
-    let done;
-    const id = setInterval(() => {
-      i += 1;
-      setWelcomeText(WELCOME.slice(0, i));
-      if (i >= WELCOME.length) {
-        clearInterval(id);
-        done = setTimeout(() => setStage('apps'), 500);
+    let chars = 0;
+    let phase = 'welcome';
+
+    const step = () => {
+      if (!alive) return;
+      if (document.hidden || !visibleRef.current) {
+        timer = window.setTimeout(step, 500);
+        return;
       }
-    }, 45);
+      /* beat one: the welcome, typed once and then left alone */
+      if (phase === 'welcome') {
+        i += 1;
+        setWelcomeText(WELCOME.slice(0, i));
+        if (i >= WELCOME.length) {
+          setChromeShown(true);
+          phase = 'type';
+          timer = window.setTimeout(step, 900);
+          return;
+        }
+        timer = window.setTimeout(step, 38);
+        return;
+      }
+      /* beat two: facts on the line below, typed, held, erased, replaced */
+      const list = phrasesRef.current;
+      const phrase = list[index % list.length];
+      if (phase === 'type') {
+        chars += 1;
+        setFactsText(phrase.slice(0, chars));
+        if (chars >= phrase.length) {
+          phase = 'hold';
+          timer = window.setTimeout(step, 2000);
+          return;
+        }
+        timer = window.setTimeout(step, 42 + Math.random() * 32);
+        return;
+      }
+      if (phase === 'hold') {
+        phase = 'erase';
+        timer = window.setTimeout(step, 380);
+        return;
+      }
+      chars -= 1;
+      setFactsText(phrase.slice(0, Math.max(0, chars)));
+      if (chars <= 0) {
+        index += 1;
+        phase = 'type';
+        timer = window.setTimeout(step, 360);
+        return;
+      }
+      timer = window.setTimeout(step, 24);
+    };
+
+    /* the hello needs a beat to settle before the welcome arrives under it */
+    timer = window.setTimeout(step, 950);
     return () => {
-      clearInterval(id);
-      clearTimeout(done);
+      alive = false;
+      window.clearTimeout(timer);
     };
   }, [stage]);
   /* pointer is over the machine, and the display's own pointer is showing */
   const [engaged, setEngaged] = useState(false);
-  const [cursorOn, setCursorOn] = useState(false);
-  const cursorRef = useRef(null);
+  const laptopRef = useRef(null);
+  const visibleRef = useRef(true);
   const pressRef = useRef(null);
 
   const frame = frames.find((f) => f.key === view) || frames[0];
@@ -294,15 +379,12 @@ export default function MacBook({
     []
   );
 
-  /* the lid opens shortly after the hero lands, unless motion is off or the
-   * visitor left it shut last time */
+  /* the lid opens shortly after the hero lands — never remember a closed lid,
+   * otherwise the screen looks dead on the next visit */
   useEffect(() => {
-    let persisted = null;
-    try { persisted = localStorage.getItem(LAP_OPEN_KEY); } catch { /* ignore */ }
-    if (persisted !== null) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setOpen(true);
-      return;
+      return undefined;
     }
     const t = setTimeout(() => setOpen(true), 450);
     return () => clearTimeout(t);
@@ -710,15 +792,6 @@ export default function MacBook({
     }
   };
 
-  const initialRef = useRef(true);
-  useEffect(() => {
-    if (initialRef.current) {
-      initialRef.current = false;
-      return;
-    }
-    try { localStorage.setItem(LAP_OPEN_KEY, open ? '1' : '0'); } catch { /* ignore */ }
-  }, [open]);
-
   useLayoutEffect(() => {
     pressRef.current = press;
   });
@@ -727,8 +800,12 @@ export default function MacBook({
   useEffect(() => {
     if (!engaged) return undefined;
     const onKey = (event) => {
-      const tag = event.target && event.target.tagName;
+      const target = event.target;
+      const tag = target && target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      // Never hijack keys aimed at real controls (nav, buttons, dialogs).
+      if (target && typeof target.closest === 'function' &&
+          target.closest('a, button, [role="button"], [contenteditable="true"]')) return;
       /* modifier + 1/2 switches apps; 0 goes back to the desktop */
       const appKey = { Digit1: 'aurora', Digit2: 'term', Digit0: 'desktop' }[event.code];
       if (appKey && (event.metaKey || event.ctrlKey || event.altKey) && !event.shiftKey) {
@@ -765,17 +842,6 @@ export default function MacBook({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [engaged]);
-
-  /* the display gets its own pointer, drawn flat over the glass, so it never
-   * fights the machine's 3D projection */
-  const moveCursor = (event) => {
-    const el = cursorRef.current;
-    if (!el) return;
-    const host = el.offsetParent || el.parentElement;
-    if (!host) return;
-    const box = host.getBoundingClientRect();
-    el.style.transform = `translate3d(${event.clientX - box.left}px, ${event.clientY - box.top}px, 0)`;
-  };
 
   const showFrame = (key) => {
     setView(key);
@@ -833,6 +899,8 @@ export default function MacBook({
     setWin('open');
   };
 
+  /* the intro owns the wallpaper; it bows out while a window is open */
+  const deskHidden = !(win === 'closed' || view === 'desktop');
   const title = view === 'term' ? 'term — zsh' : frame.file;
   const count =
     view === 'term'
@@ -842,32 +910,38 @@ export default function MacBook({
   return (
     <>
       <div
+        ref={laptopRef}
         className={`hero-laptop${open ? ' is-open' : ' is-closed'}`}
         onPointerEnter={() => setEngaged(true)}
         onPointerLeave={() => setEngaged(false)}
+        onPointerDown={() => setEngaged(true)}
       >
         <div className="hero-laptop-lid hero-device-face">
           <div className="hero-laptop-bezel">
-            <div
-              className="hero-laptop-screen"
-              onPointerEnter={() => setCursorOn(true)}
-              onPointerLeave={() => setCursorOn(false)}
-              onPointerMove={moveCursor}
-            >
+            <div className="hero-laptop-screen">
               <span className="hero-laptop-wall" aria-hidden="true" />
 
               <div className="hero-laptop-ui">
-                {stage !== 'wallpaper' && (win === 'closed' || view === 'desktop') ? (
-                  <div className={`hero-intro${stage === 'apps' ? ' is-settled' : ''}`} aria-hidden="true">
+                {stage !== 'wallpaper' ? (
+                  <div
+                    className={`hero-intro${stage === 'welcome' ? ' is-welcome' : ''}${deskHidden ? ' is-hidden' : ''}`}
+                    aria-hidden="true"
+                  >
                     <svg className="hero-intro-hello" viewBox="0 -750 1690 820">
                       <defs>
                         <mask id="hello-reveal">
-                          <rect className="hero-intro-mask" x="0" y="-770" width="1690" height="860" fill="white" />
+                          <rect className="hero-intro-mask" x="0" y="-780" width="1800" height="880" fill="white" />
                         </mask>
                       </defs>
-                      <path d={HELLO_PATH} fill="currentColor" mask="url(#hello-reveal)" />
+                      <g mask="url(#hello-reveal)">
+                        <path d={HELLO_PATH} fill="currentColor" />
+                        {/* the comma, drawn in the same hand as the word: a
+                            round head on the baseline and a tapering tail */}
+                        <circle cx="1708" cy="-22" r="27" fill="currentColor" />
+                        <path d="M1692 -6C1686 26 1674 58 1650 82C1678 74 1700 44 1710 6Z" fill="currentColor" />
+                      </g>
                     </svg>
-                    {stage === 'welcome' || stage === 'apps' ? (
+                    {stage === 'welcome' && welcomeText ? (
                       <p className="hero-intro-welcome">
                         {welcomeText}
                         {welcomeText.length < WELCOME.length ? (
@@ -875,16 +949,22 @@ export default function MacBook({
                         ) : null}
                       </p>
                     ) : null}
+                    {stage === 'welcome' && welcomeText.length === WELCOME.length ? (
+                      <p className="hero-intro-facts">
+                        {factsText}
+                        <span className="hero-laptop-caret" />
+                      </p>
+                    ) : null}
                   </div>
                 ) : null}
-                {stage === 'apps' ? (
+                {chromeShown ? (
                   <div className="hero-shell">
-                <div className="hero-menubar">
+                <div className="hero-menubar" onClick={() => setOpen(false)} title="Close laptop lid">
                   <div className="hero-menubar-left">
                     <button
                       type="button"
                       className="hero-menubar-id"
-                      onClick={() => setWin('closed')}
+                      onClick={(e) => { e.stopPropagation(); setWin('closed'); }}
                       aria-label="Go to desktop"
                       title="Desktop"
                     >
@@ -894,7 +974,7 @@ export default function MacBook({
                     <button
                       type="button"
                       className="hero-menubar-apps"
-                      onClick={() => setAppGrid((v) => !v)}
+                      onClick={(e) => { e.stopPropagation(); setAppGrid((v) => !v); }}
                       aria-label="Open app launcher"
                       title="Apps"
                     >
@@ -902,13 +982,6 @@ export default function MacBook({
                     </button>
                   </div>
                   <span className="hero-menubar-meta">
-                    <span className="hero-menubar-status">
-                      <span
-                        aria-hidden="true"
-                        className={`hero-laptop-blink${available ? ' is-on' : ''}`}
-                      />
-                      {available ? 'open' : 'booked'}
-                    </span>
                     <span aria-hidden="true" className="hero-battery">
                       <i className={available ? '' : 'is-low'} />
                     </span>
@@ -925,6 +998,7 @@ export default function MacBook({
                         onClose={() => setWin('closed')}
                         onNext={nextFrame}
                         onZoom={() => setZoom((z) => !z)}
+                        onLidClose={() => setOpen(false)}
                       />
                       <div className="hero-term-body" role="log" aria-live="polite" aria-atomic="false">
                         {log.map((line, i) => (
@@ -949,6 +1023,7 @@ export default function MacBook({
                         onClose={() => setWin('closed')}
                         onNext={nextFrame}
                         onZoom={() => setZoom((z) => !z)}
+                        onLidClose={() => setOpen(false)}
                       />
                       <div className="hero-chat-body" ref={chatBodyRef}>
                         {chatLog.map((m, i) => (
@@ -1006,6 +1081,7 @@ export default function MacBook({
                         onClose={() => setWin('closed')}
                         onNext={nextFrame}
                         onZoom={() => setZoom((z) => !z)}
+                        onLidClose={() => setOpen(false)}
                       />
                       <div key={frame.key} className="hero-window-body">
                         <p className="hero-window-head">{frame.title}</p>
@@ -1068,9 +1144,6 @@ export default function MacBook({
                 ) : null}
               </div>
 
-              <span aria-hidden="true" className="hero-laptop-notch">
-                <i />
-              </span>
               {appGrid ? (
                 <div className="hero-appgrid" role="dialog" aria-label="App launcher">
                   <div className="hero-appgrid-grid">
@@ -1086,7 +1159,7 @@ export default function MacBook({
                         aria-label={`Open ${label}`}
                       >
                         <span className="hero-appgrid-icon">
-                          {key === 'aurora' ? <img src="/ailogo.svg" alt="" className="hero-idle-ai-img" aria-hidden="true" /> : <Icon aria-hidden="true" />}
+                          {key === 'aurora' ? <img src={withBase('/ailogo.svg')} alt="" className="hero-idle-ai-img" aria-hidden="true" /> : <Icon aria-hidden="true" />}
                         </span>
                         <span className="hero-appgrid-label">{label}</span>
                       </button>
@@ -1098,6 +1171,10 @@ export default function MacBook({
                 </div>
               ) : null}
             </div>
+            {/* sits in the frame, not the display, so it can meet the bezel */}
+            <span aria-hidden="true" className="hero-laptop-notch">
+              <i />
+            </span>
           </div>
           <button
             type="button"
@@ -1154,7 +1231,7 @@ export default function MacBook({
             </div>
           </div>
 
-          {stage === 'apps' && open ? (
+          {chromeShown && open ? (
             <>
               <button
                 type="button"
@@ -1173,7 +1250,7 @@ export default function MacBook({
                 aria-label="Open Aurora"
                 title="Aurora"
               >
-                <img src="/ailogo.svg" alt="" aria-hidden="true" />
+                <img src={withBase('/ailogo.svg')} alt="" aria-hidden="true" />
               </button>
             </>
           ) : (
@@ -1183,31 +1260,6 @@ export default function MacBook({
           <span aria-hidden="true" className="hero-laptop-groove" />
         </div>
       </div>
-
-      <span
-        ref={cursorRef}
-        className={`hero-laptop-cursor${cursorOn ? ' is-on' : ''}`}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 12 18" focusable="false">
-          <path
-            d="M1 1.2 1 15.2 4.3 11.8 6.4 16.6 8.5 15.7 6.5 11 11 11Z"
-            fill="#fff"
-            stroke="#111"
-            strokeWidth="1"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </span>
-
-      <button
-        type="button"
-        className="hero-laptop-latch"
-        onClick={() => setOpen((o) => !o)}
-        aria-label={open ? 'Close the laptop lid' : 'Open the laptop lid'}
-      >
-        {open ? 'close lid' : 'open lid'}
-      </button>
 
       <p className="sr-only" role="status" aria-live="polite">
         Laptop {open ? 'open' : 'closed'}. Window {view === 'term' ? 'terminal' : `${frameIndex + 1} of ${frames.length}: ${frame.title}`}.

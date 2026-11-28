@@ -77,26 +77,24 @@ export default function Navbar({ links, activeSection, onNavClick, isGallery, ro
           href="#home"
           onClick={(e) => go(e, '#home')}
           aria-label="Aayush Neupane, home"
-          className="group flex items-end gap-0 font-mono text-sm font-bold uppercase leading-none tracking-[0.2em] text-text transition-colors hover:text-accent"
+          className="group flex items-center gap-1.5 font-syne text-[clamp(1.1rem,1.5vw,1.4rem)] font-extrabold uppercase leading-none tracking-[0.02em] text-text transition-colors hover:text-accent"
         >
-          <LogoMark className="h-[40px] w-[40px] translate-y-[8px]" imgClassName="brand-mark" eager />
-          <span className="-ml-[4px] inline-flex items-baseline gap-[9px] pb-[3px] leading-none">
-            <span
-              aria-hidden="true"
-              className="inline-block h-[4px] w-[4px] shrink-0 rounded-full bg-accent"
-            />
-            <span className="leading-none">Neupane</span>
-          </span>
+          <LogoMark className="h-10 w-10" imgClassName="brand-mark" eager />
+          <span
+            aria-hidden="true"
+            className="inline-block h-[5px] w-[5px] shrink-0 rounded-full bg-accent"
+          />
+          <span className="leading-none">Neupane</span>
         </a>
 
-        <div className="hidden items-center gap-5 md:flex lg:gap-8">
+        <div className="hidden items-center gap-4 lg:flex lg:gap-5">
           {items.map((item) => (
             <a
               key={item.id}
               href={item.href}
               onClick={(e) => go(e, item.href)}
               aria-current={isActive(item) ? 'page' : undefined}
-              className={`nav-link text-sm font-medium transition-colors hover:text-accent ${isActive(item) ? 'active' : 'text-muted'
+              className={`nav-link text-[0.82rem] font-medium transition-colors hover:text-accent ${isActive(item) ? 'active text-accent' : 'text-muted'
                 }`}
             >
               {item.label}
@@ -106,8 +104,10 @@ export default function Navbar({ links, activeSection, onNavClick, isGallery, ro
           <AccentPicker />
         </div>
 
-        <div className="flex items-center gap-3 md:hidden">
-          <AccentPicker />
+        <div className="flex items-center gap-2 lg:hidden">
+          <span className="block">
+            <AccentPicker />
+          </span>
           <ThemeToggle />
           <button
             type="button"
@@ -126,7 +126,7 @@ export default function Navbar({ links, activeSection, onNavClick, isGallery, ro
         createPortal(
           <div
             ref={overlayRef}
-            className="fixed inset-0 z-40 flex flex-col overscroll-contain bg-bg px-6 pb-10 pt-24 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col overscroll-contain bg-bg px-6 pb-10 pt-24 lg:hidden"
           >
           <nav aria-label="Mobile" className="flex flex-col">
             {items.map((item, i) => {

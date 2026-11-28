@@ -73,6 +73,13 @@
   font-display: swap;
   src: url("./assets/fonts/dancing-script-latin-400-700.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./assets/fonts/syne-normal-400-800-latin.woff2") format("woff2");
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -81,6 +88,7 @@
   --font-display: "Instrument Serif", "Noto Serif Devanagari", "Devanagari Sangam MN", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", "Devanagari Sangam MN", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-syne: "Syne", ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: oklch(0.13 0.005 250);
   --color-elevated: oklch(0.16 0.005 250);
@@ -352,31 +360,12 @@ html.light .hero-card {
   margin-inline: auto;
   padding-bottom: calc(50em + 0.35rem);
 }
+@media (max-width: 640px) {
+  /* the machine carries the hero on a phone, so it earns a little more space */
+  .hero-device-float { padding-bottom: calc(46em + 0.35rem); }
+}
 .hero-device-face {
   box-shadow: 0 30px 60px -40px oklch(0 0 0 / 0.85);
-}
-/* the latch sits outside the 3D subtree, so it stays clickable either way */
-.hero-laptop-latch {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  translate: -50% 0;
-  padding: 0.4rem 0.85rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
-  color: var(--color-muted);
-  font: 500 0.6rem/1 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.hero-laptop-latch:hover,
-.hero-laptop-latch:focus-visible {
-  color: var(--color-text);
-  border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
 }
 @keyframes heroCaret {
   0%, 50% { opacity: 1; }
@@ -400,7 +389,7 @@ html.light .hero-card {
   --lap-key-gap: oklch(0.13 0.004 250);
   --lap-ink: oklch(0.94 0.004 250);
   --lap-dim: oklch(0.67 0.012 250);
-  --lap-panel: oklch(0.14 0.012 285 / 0.84);
+  --lap-panel: oklch(0.14 0.012 285 / 0.88);
   --lap-line: oklch(1 0 0 / 0.11);
   --lap-shadow: 0 26px 50px -32px oklch(0 0 0 / 0.9);
   --lap-key-hi: oklch(0.31 0.004 250);
@@ -410,8 +399,9 @@ html.light .hero-card {
   --lap-logo: oklch(0.19 0.005 250);
   --lap-depth: 1.3cqw;
   /* the deck is about as long as the lid, so the shut lid still covers it; the
-   * raised camera does the rest of the work of showing the palm rest */
-  --lap-base-h: 68cqw;
+   * raised camera does the rest of the work of showing the palm rest.
+   * 70cqw matches the real ratio: 22.12cm deep over 31.26cm wide */
+  --lap-base-h: 70cqw;
   position: relative;
   width: 100%;
   max-width: var(--lap-w);
@@ -429,13 +419,13 @@ html.light .hero-card {
   content: '';
   position: absolute;
   left: 50%;
-  top: calc(100% + 29cqw);
-  width: 104%;
-  height: 22cqw;
+  top: calc(100% + 22cqw);
+  width: 102%;
+  height: 20cqw;
   translate: -50% 0;
   border-radius: 50%;
-  background: radial-gradient(50% 50% at 50% 44%, oklch(0 0 0 / 0.42), transparent 72%);
-  filter: blur(16px);
+  background: radial-gradient(50% 50% at 50% 44%, oklch(0 0 0 / 0.5), transparent 72%);
+  filter: blur(12px);
   transform: translateZ(-60px) rotateX(16deg) rotateY(16deg) rotateZ(0deg);
   pointer-events: none;
   transition: opacity 0.4s ease, transform 0.4s ease;
@@ -457,7 +447,7 @@ html.light .hero-laptop::after {
   .hero-device { --lap-w: 24rem; --lap-shift: 2rem; }
 }
 @media (max-width: 640px) {
-  .hero-device { --lap-w: 17rem; --lap-shift: 0.5rem; }
+  .hero-device { --lap-w: 19rem; --lap-shift: 0.35rem; }
 }
 
 html.light .hero-laptop {
@@ -484,12 +474,14 @@ html.light .hero-laptop {
   position: relative;
   width: 100%;
   margin-inline: auto;
-  padding: 0.7cqw;
-  border-radius: 2.1cqw 2.1cqw 0.4cqw 0.4cqw;
+  /* the top rim is the thinnest on the real lid, which lets the display sit
+   * high and the notch read as part of the top edge */
+  padding: 0.5cqw 0.7cqw 0.7cqw;
+  border-radius: 2.2cqw 2.2cqw 0.5cqw 0.5cqw;
   background: linear-gradient(168deg, var(--lap-metal-hi) 0%, var(--lap-metal-mid) 42%, var(--lap-metal-low) 74%, var(--lap-metal-mid) 100%);
   box-shadow:
-    inset 0 0.14cqw 0 oklch(1 0 0 / 0.42),
-    inset 0.12cqw 0 0 oklch(1 0 0 / 0.12),
+    inset 0 0.12cqw 0 oklch(1 0 0 / 0.3),
+    inset 0.12cqw 0 0 oklch(1 0 0 / 0.1),
     inset 0 0 0 1px var(--lap-edge),
     0 0 0.9cqw oklch(0 0 0 / 0.26);
   transform-style: preserve-3d;
@@ -599,8 +591,10 @@ html.light .hero-laptop-logo {
 
 .hero-laptop-bezel {
   position: relative;
-  padding: 0.85cqw;
-  border-radius: 1.15cqw 1.15cqw 0.95cqw 0.95cqw;
+  /* a visible black frame band across the top, so the notch has a frame to
+   * hang from instead of floating on the wallpaper; even sides, deeper chin */
+  padding: 1.6cqw 1cqw 1.4cqw;
+  border-radius: 1.7cqw 1.7cqw 1.5cqw 1.5cqw;
   background: #010102;
   box-shadow:
     inset 0 0 0 1px oklch(1 0 0 / 0.06),
@@ -609,10 +603,11 @@ html.light .hero-laptop-logo {
 
 .hero-laptop-screen {
   position: relative;
-  aspect-ratio: 16 / 10;
+  /* 3024 x 1964: the 14-inch Liquid Retina XDR panel */
+  aspect-ratio: 3024 / 1964;
   overflow: hidden;
   cursor: pointer;
-  border-radius: 0.55cqw;
+  border-radius: 1.1cqw;
   background: #000;
   isolation: isolate;
   box-shadow:
@@ -653,12 +648,15 @@ html.light .hero-laptop-logo {
 }
 
 .hero-menubar {
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.2cqw;
   padding: 1.1cqw 1.4cqw;
   background: oklch(0 0 0 / 0.24);
+  backdrop-filter: blur(1cqw) saturate(1.1);
+  -webkit-backdrop-filter: blur(1cqw) saturate(1.1);
   border-bottom: 1px solid oklch(1 0 0 / 0.12);
   font: 500 1.8cqw/1 var(--font-mono);
   letter-spacing: 0.05em;
@@ -698,24 +696,6 @@ html.light .hero-laptop-logo {
   flex: none;
   color: color-mix(in oklch, var(--color-accent) 62%, white);
 }
-.hero-menubar-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7cqw;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 1.5cqw;
-  color: var(--lap-dim);
-}
-.hero-laptop-blink {
-  width: 0.9cqw;
-  height: 0.9cqw;
-  border-radius: 999px;
-  background: var(--lap-dim);
-  animation: lapBlink 2.4s steps(1) infinite;
-}
-.hero-laptop-blink.is-on { background: oklch(0.78 0.17 145); }
-.hero-laptop-blink:not(.is-on) { animation-duration: 1.4s; opacity: 0.5; }
 @keyframes lapBlink {
   0%, 62% { opacity: 1; }
   63%, 100% { opacity: 0.3; }
@@ -792,10 +772,17 @@ html.light .hero-laptop-logo {
   border-radius: 1.2cqw;
   border: 1px solid var(--lap-line);
   background: var(--lap-panel);
-  box-shadow: 0 2.4cqw 4cqw -2.4cqw oklch(0 0 0 / 0.7);
+  /* frosted glass, like a real window over the wallpaper: the panel keeps its
+   * own tone instead of letting the photo read through the text */
+  backdrop-filter: blur(2.2cqw) saturate(1.15);
+  -webkit-backdrop-filter: blur(2.2cqw) saturate(1.15);
+  box-shadow:
+    0 2.4cqw 4cqw -2.4cqw oklch(0 0 0 / 0.7),
+    inset 0 0.1cqw 0 oklch(1 0 0 / 0.08);
   overflow: hidden;
 }
 .hero-window-bar {
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 1.2cqw;
@@ -976,16 +963,25 @@ html.light .hero-laptop-logo {
 /* --- notch, base --- */
 .hero-laptop-notch {
   position: absolute;
-  top: 0;
+  /* it grows out of the frame band: lifted the bezel's top padding so the
+   * housing starts where the black frame does, then runs down into the display
+   * as one continuous piece of black — no seam, no wallpaper in between */
+  top: -0.2cqw;
   left: 50%;
   translate: -50% 0;
   display: grid;
   place-items: center;
-  width: 13%;
-  height: 1.9cqw;
-  border-radius: 0 0 0.6cqw 0.6cqw;
-  background: #08090b;
+  /* the camera sits in the display part of the housing, not the frame part */
+  padding-top: 1.82cqw;
+  /* 14.5% of the screen, which is 95.5% of the lid */
+  width: 13.8%;
+  /* tucked a little into the frame band, then down into the display */
+  height: 3.42cqw;
+  border-radius: 0 0 0.8cqw 0.8cqw;
+  background: #010102;
+  box-shadow: inset 0 -0.45cqw 0.55cqw oklch(0 0 0 / 0.55);
   z-index: 3;
+  pointer-events: none;
 }
 .hero-laptop-notch i {
   width: 0.4cqw;
@@ -1049,27 +1045,32 @@ html.light .hero-laptop-logo {
   filter: blur(0.6cqw);
 }
 
-/* speaker grilles flanking the keyboard */
+/* speaker grilles flanking the keyboard: two columns of holes on each side of
+ * the keyboard well, inside the deck margins so nothing covers them */
 .hero-laptop-grille {
   position: absolute;
-  top: 4%;
-  height: 50%;
-  width: 3%;
+  top: 5.5%;
+  height: 47%;
+  width: 3.6%;
   border-radius: 0.4cqw;
   background-image: radial-gradient(circle, oklch(0 0 0 / 0.5) 0 0.085cqw, transparent 0.1cqw);
-  background-size: 0.62cqw 0.62cqw;
-  opacity: 0.75;
+  background-size: 1.5cqw 0.72cqw;
+  background-position: 0.2cqw 0.2cqw;
+  opacity: 0.8;
 }
-.hero-laptop-grille.is-left { left: 2.6%; }
-.hero-laptop-grille.is-right { right: 2.6%; }
+.hero-laptop-grille.is-left { left: 1.5%; }
+.hero-laptop-grille.is-right { right: 1.5%; }
+html.light .hero-laptop-grille {
+  background-image: radial-gradient(circle, oklch(0.45 0 0 / 0.4) 0 0.085cqw, transparent 0.1cqw);
+}
 
 /* the recessed well the keyboard sits in */
 .hero-laptop-well {
   position: absolute;
-  left: 4%;
-  right: 4%;
-  top: 4%;
-  height: 50%;
+  left: 6.4%;
+  right: 6.4%;
+  top: 5%;
+  height: 48%;
   padding: 0.6cqw 0.7cqw;
   border-radius: 0.9cqw;
   background: linear-gradient(180deg, oklch(0.17 0.005 250), oklch(0.1 0.004 250));
@@ -1199,46 +1200,126 @@ html.light .hero-laptop-logo {
 .hero-deck-app img { width: 3.3cqw; height: 3.3cqw; filter: brightness(0) invert(1); }
 html.light .hero-deck-app img { filter: none; }
 
-/* glass trackpad on the palm rest */
+/* glass trackpad on the palm rest: same anodised metal as the deck, so it is
+ * read by its hairline seam and the faint recess, not by a brighter fill */
 .hero-laptop-pad {
   position: absolute;
   left: 50%;
-  top: 57%;
+  top: 59%;
   translate: -50% 0;
-  width: 38%;
-  height: 26%;
-  border-radius: 0.8cqw;
+  /* the Force Touch pad is wide: 13.2 x 7.7cm on the 14-inch deck */
+  width: 42%;
+  height: 31%;
+  border-radius: 0.75cqw;
   background:
-    linear-gradient(180deg, oklch(1 0 0 / 0.07), oklch(0 0 0 / 0.14)),
-    var(--lap-metal-low);
+    linear-gradient(180deg, oklch(0 0 0 / 0.07), oklch(0 0 0 / 0.015) 46%, oklch(0 0 0 / 0.05)),
+    var(--lap-metal-mid);
   box-shadow:
-    inset 0 0 0 1px var(--lap-deck-line),
-    inset 0 0.18cqw 0.4cqw oklch(0 0 0 / 0.2),
-    0 0.1cqw 0 oklch(1 0 0 / 0.12);
+    inset 0 0 0 1px oklch(0 0 0 / 0.16),
+    inset 0 0.16cqw 0.34cqw oklch(0 0 0 / 0.16),
+    inset 0 -0.1cqw 0.2cqw oklch(1 0 0 / 0.16),
+    0 0.06cqw 0 oklch(1 0 0 / 0.1);
 }
 .hero-laptop-pad::after {
   content: '';
   position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: 18%;
+  left: 11%;
+  right: 11%;
+  bottom: 17%;
   height: 1px;
-  background: oklch(1 0 0 / 0.18);
-  box-shadow: 0 0.1cqw 0 oklch(0 0 0 / 0.25);
+  background: oklch(0 0 0 / 0.18);
+  box-shadow: 0 0.08cqw 0 oklch(1 0 0 / 0.14);
+}
+html.light .hero-laptop-pad {
+  background:
+    linear-gradient(180deg, oklch(0 0 0 / 0.05), oklch(0 0 0 / 0.005) 48%, oklch(0 0 0 / 0.03)),
+    #d2d2d7;
+  box-shadow:
+    inset 0 0 0 1px oklch(0.35 0 0 / 0.2),
+    inset 0 0.16cqw 0.34cqw oklch(0.35 0 0 / 0.14),
+    inset 0 -0.1cqw 0.2cqw oklch(1 0 0 / 0.5),
+    0 0.06cqw 0 oklch(1 0 0 / 0.7);
+}
+html.light .hero-laptop-pad::after {
+  background: oklch(0.35 0 0 / 0.22);
+  box-shadow: 0 0.08cqw 0 oklch(1 0 0 / 0.6);
 }
 
-/* front lip: a rounded metal front edge with a real thickness face below it */
+/* front lip: the deck's leading edge — a soft chamfer that catches the light
+ * along its middle, folding into a thin dark face underneath, with the finger
+ * groove cut into it. Painted in bands rather than a flat slab so it reads as
+ * one curved piece of metal. */
 .hero-laptop-lip {
   position: absolute;
   inset: auto 0 0;
-  height: 8%;
-  border-radius: 0 0 2.2cqw 2.2cqw;
-  background: linear-gradient(135deg, var(--lap-metal-mid) 0%, var(--lap-metal-low) 100%);
-  border-top: 1px solid oklch(1 0 0 / 0.25);
-  transform-style: preserve-3d;
+  height: 6.5%;
+  border-radius: 0 0 1.7cqw 1.7cqw / 0 0 0.95cqw 0.95cqw;
+  background:
+    /* chamfer: shadow at the top, light rolling across the crest */
+    linear-gradient(
+      180deg,
+      oklch(0 0 0 / 0.18) 0%,
+      oklch(0 0 0 / 0.02) 24%,
+      oklch(1 0 0 / 0.12) 48%,
+      transparent 64%
+    ),
+    linear-gradient(
+      180deg,
+      var(--lap-metal-mid) 0%,
+      var(--lap-metal-hi) 40%,
+      var(--lap-metal-mid) 68%,
+      var(--lap-metal-low) 100%
+    );
   box-shadow:
-    inset 0 0.15cqw 0 oklch(1 0 0 / 0.25),
-    0 0.8cqw 1.6cqw oklch(0 0 0 / 0.6);
+    inset 0 0.1cqw 0 oklch(1 0 0 / 0.2),
+    inset 0 -0.55cqw 0.85cqw oklch(0 0 0 / 0.24),
+    0 0.55cqw 1.2cqw oklch(0 0 0 / 0.38);
+  overflow: hidden;
+}
+/* the specular line along the crest, brightest at the centre */
+.hero-laptop-lip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 3%,
+    oklch(1 0 0 / 0.2) 26%,
+    oklch(1 0 0 / 0.3) 50%,
+    oklch(1 0 0 / 0.2) 74%,
+    transparent 97%
+  );
+  opacity: 0.6;
+  pointer-events: none;
+}
+/* contact shade under the overhang, so the edge does not glow into the floor */
+.hero-laptop-lip::after {
+  content: '';
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 0;
+  height: 48%;
+  background: radial-gradient(72% 100% at 50% 100%, oklch(0 0 0 / 0.3), transparent 72%);
+  pointer-events: none;
+}
+html.light .hero-laptop-lip {
+  background:
+    linear-gradient(
+      180deg,
+      oklch(0 0 0 / 0.12) 0%,
+      oklch(0 0 0 / 0.02) 28%,
+      oklch(1 0 0 / 0.34) 52%,
+      transparent 68%
+    ),
+    linear-gradient(180deg, #cbcbd0 0%, #e6e6e9 42%, #d2d2d7 70%, #b4b4ba 100%);
+  box-shadow:
+    inset 0 0.1cqw 0 oklch(1 0 0 / 0.6),
+    inset 0 -0.5cqw 0.8cqw oklch(0.3 0 0 / 0.12),
+    0 0.5cqw 1.1cqw oklch(0.3 0 0 / 0.22);
 }
 .hero-laptop.is-closed .hero-laptop-lip {
   background: linear-gradient(180deg, oklch(0 0 0 / 0.4), oklch(0 0 0 / 0.12) 60%, var(--lap-metal-low));
@@ -1457,26 +1538,36 @@ html.light .hero-deck-app img { filter: none; }
 }
 .hero-chat-input button svg { width: 1.9cqw; height: 1.9cqw; }
 
-/* --- staged intro over the wallpaper --- */
+/* --- staged intro over the wallpaper ---
+ * Three beats, each one gliding into the next: the word draws itself, then
+ * lifts to leave room, then the welcome types in underneath. Nothing reflows:
+ * the welcome is out of the flow, so mounting it cannot shove the hello. */
 .hero-intro {
   position: absolute;
   inset: 0;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2cqw;
-  padding-bottom: 5cqw;
+  display: grid;
+  place-items: center;
+  padding-bottom: 4cqw;
   pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.24, 1);
 }
-.hero-intro.is-settled { padding-bottom: 9cqw; }
 .hero-intro-hello {
   width: 48%;
   height: auto;
   overflow: visible;
   color: oklch(0.98 0.02 80);
-  filter: drop-shadow(0 0.2cqw 0.5cqw oklch(0 0 0 / 0.4));
+  filter: drop-shadow(0 0.1cqw 0.2cqw oklch(0 0 0 / 0.55))
+    drop-shadow(0 0.2cqw 0.7cqw oklch(0 0 0 / 0.4));
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: center;
+  transition: transform 1.05s cubic-bezier(0.22, 0.61, 0.24, 1);
+  will-change: transform;
+}
+/* once its own reveal has finished the hello settles: it rises and shrinks to
+ * make room for the two lines below it */
+.hero-intro.is-welcome .hero-intro-hello {
+  transform: translate3d(0, -7.5cqw, 0) scale(0.68);
 }
 .hero-intro-mask {
   transform-box: fill-box;
@@ -1486,26 +1577,77 @@ html.light .hero-deck-app img { filter: none; }
 }
 @keyframes helloReveal { to { transform: scaleX(1); } }
 .hero-intro-welcome {
-  margin: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin: 0.8cqw 0 0;
+  text-align: center;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: 6cqw;
+  font-size: 4.4cqw;
   line-height: 1.2;
   letter-spacing: 0.015em;
   color: oklch(0.96 0.015 80);
-  text-shadow: 0 0.2cqw 0.7cqw oklch(0 0 0 / 0.55);
-  min-height: 6cqw;
+  /* a dark halo, so the line stays legible where it crosses bright snow */
+  text-shadow:
+    0 0.08cqw 0.12cqw oklch(0 0 0 / 0.95),
+    0 0.12cqw 0.35cqw oklch(0 0 0 / 0.9),
+    0 0 1.1cqw oklch(0 0 0 / 0.75),
+    0 0 2cqw oklch(0 0 0 / 0.5);
+  animation: introWelcome 0.7s cubic-bezier(0.22, 0.61, 0.24, 1) both;
+}
+@keyframes introWelcome {
+  from { opacity: 0; transform: translate3d(0, 2.4cqw, 0); }
+  to { opacity: 1; transform: none; }
 }
 .hero-intro-welcome .hero-laptop-caret {
-  width: 0.4cqw;
-  margin-left: 0.3cqw;
+  width: 0.36cqw;
+  margin-left: 0.35cqw;
+}
+/* the cycling line beneath it: quiet monospace, so it reads as detail */
+.hero-intro-facts {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin: 7.3cqw 0 0;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 2.6cqw;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: oklch(0.99 0 0);
+  text-shadow:
+    0 0.1cqw 0.2cqw oklch(0 0 0 / 0.95),
+    0 0.15cqw 0.45cqw oklch(0 0 0 / 0.8),
+    0 0 1.3cqw oklch(0 0 0 / 0.6);
+  animation: introWelcome 0.7s cubic-bezier(0.22, 0.61, 0.24, 1) both;
+}
+.hero-intro-facts .hero-laptop-caret {
+  width: 0.3cqw;
+  margin-left: 0.4cqw;
+}
+/* an app is open: the greeting steps back so the window has the screen */
+.hero-intro.is-hidden {
+  opacity: 0;
+  transform: translate3d(0, -1.4cqw, 0);
+  pointer-events: none;
 }
 .hero-shell {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
+  animation: heroShellIn 0.8s cubic-bezier(0.22, 0.61, 0.24, 1) 0.1s both;
+}
+@keyframes heroShellIn {
+  from { opacity: 0; transform: translate3d(0, 1.4cqw, 0); }
+  to { opacity: 1; transform: none; }
 }
 /* --- idle desktop and terminal --- */
 .hero-idle {
@@ -1649,23 +1791,6 @@ html.light .hero-deck-app img { filter: none; }
 .hero-window-hint .hero-laptop-caret { flex: none; height: 0.9em; }
 .hero-window-hint.is-live { color: color-mix(in oklch, var(--color-accent) 45%, white); opacity: 1; }
 
-/* the pointer the display draws for itself */
-.hero-laptop-cursor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 6;
-  width: 0.85rem;
-  height: 1.3rem;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.12s ease;
-  filter: drop-shadow(0 1px 2px oklch(0 0 0 / 0.6));
-  will-change: transform;
-}
-.hero-laptop-cursor.is-on { opacity: 1; }
-.hero-laptop-cursor svg { width: 100%; height: 100%; display: block; }
-
 /* the work window: three real projects, each one a link into the case study */
 .hero-work-list {
   display: grid;
@@ -1733,17 +1858,18 @@ html.light .hero-deck-app img { filter: none; }
   .hero-laptop-logo,
   .hero-laptop-wall,
   .hero-laptop-ui,
-  .hero-laptop-cursor,
   .hero-window-lights button,
   .hero-work-item,
-  .hero-laptop-latch { transition: none; }
-  .hero-laptop-blink { animation: none; }
   .hero-laptop-caret { animation: none; }
   .hero-laptop-wall { animation: none; }
   .hero-window-body { animation: none; }
   .hero-dock-btn { transition: none; }
   .hero-laptop-key { transition: none; }
+  .hero-intro,
+  .hero-intro-hello { transition: none; }
   .hero-intro-mask { animation: none; transform: scaleX(1); }
+  .hero-intro-welcome, .hero-intro-facts { animation: none; }
+  .hero-shell { animation: none; }
 }
 
 /* Loader curtain lift */

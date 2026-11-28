@@ -35,17 +35,11 @@ export default function Hero({ profile, now, onProject, stats, projects = [] }) 
   const rootRef = useRef(null);
   const name = profile?.name || 'Aayush Neupane';
   const [first, ...restName] = name.split(' ');
-  const tagline =
-    profile?.tagline ||
-    'I build fast, usable websites with React and TypeScript, and games with Unity. Based in Jhapa, Nepal, open for freelance.';
   const nowText = now?.text || 'Shipping Excurion';
   const nowSub = now?.sub || null;
   const nowProjectId = now?.link?.projectId ?? null;
   const available = now?.available !== false;
   const reply = now?.reply || '~24h';
-  const hour = new Date().getHours();
-  const greeting =
-    hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
   useEffect(() => {
     const root = rootRef.current;
@@ -81,43 +75,36 @@ export default function Hero({ profile, now, onProject, stats, projects = [] }) 
   return (
     <section id="home" ref={rootRef} className="relative overflow-hidden">
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-28 pt-36 md:pb-36 md:pt-44 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 pb-24 pt-[clamp(6.5rem,15vh,10rem)] md:pb-28 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
-          <p data-reveal className="mb-5 font-mono text-xs tracking-[0.08em] text-muted">
-            {greeting}, and thanks for stopping by.
-          </p>
-          <button
-            data-reveal
-            type="button"
-            onClick={() => scrollToTarget('#contact')}
-            className="group inline-flex items-center gap-2.5 rounded-full border border-border bg-elevated py-1.5 pl-3 pr-4 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted transition-colors duration-200 hover:border-accent/60 hover:text-text"
-          >
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            {available ? `Available · replies in ${reply}` : 'Currently booked'}
-          </button>
-          <p
-            data-reveal
-            className="mt-6 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent"
-          >
-            Developer &amp; Builder
-          </p>
           <h1
             data-reveal
-            className="mt-5 font-display text-[clamp(3rem,7vw,4.5rem)] leading-[0.98] tracking-[-0.03em] text-text"
+            className="mt-4 font-syne text-[clamp(2.7rem,6.6vw,5.25rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-text xl:mt-6"
           >
-            {first}{' '}
-            <em className="italic">
+            <span className="relative inline-block">
+              {first}
+              <span
+                aria-hidden="true"
+                className="hero-name-note pointer-events-none absolute left-[20%] top-[10%] whitespace-nowrap font-mono text-[clamp(8px,0.14em,16px)] font-semibold uppercase leading-none tracking-[0.2em] text-muted max-md:mb-px max-md:pb-[1px] xl:left-[calc(20%-6px)] xl:tracking-[0.44em]"
+              >
+                Design & Development
+              </span>
+            </span>{' '}
+            <em className="not-italic">
               {restName.join(' ')}
               <span className="text-accent">.</span>
             </em>
           </h1>
-          <p data-reveal className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-            {tagline}
-          </p>
-          <div data-reveal className="mt-9 flex flex-wrap items-center gap-4">
+          <div data-reveal className="mt-6 max-w-md">
+            <p className="text-[0.98rem] font-medium leading-snug text-text">
+              Web &amp; game developer — Jhapa, Nepal.
+            </p>
+            <p className="mt-1.5 text-[0.9rem] leading-relaxed text-muted">
+              I build fast, usable interfaces in React and TypeScript, and games in Unity.
+              Open for freelance.
+            </p>
+          </div>
+          <div data-reveal className="mt-7 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
               onClick={(e) => {
@@ -142,7 +129,7 @@ export default function Hero({ profile, now, onProject, stats, projects = [] }) 
           </div>
           <dl
             data-reveal
-            className="mt-12 flex flex-wrap gap-x-10 gap-y-4 border-t border-border pt-6"
+            className="mt-5 flex flex-wrap gap-x-10 gap-y-4 border-t border-border pt-4"
           >
             <div>
               <dt className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted">
@@ -169,7 +156,7 @@ export default function Hero({ profile, now, onProject, stats, projects = [] }) 
           </dl>
         </div>
 
-        <div data-reveal data-parallax className="relative">
+        <div data-reveal data-parallax className="relative lg:pr-3">
           <div
             className="hero-device relative"
             style={{ transformStyle: 'preserve-3d', perspective: '2400px' }}

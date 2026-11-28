@@ -19,4 +19,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://aayushnp.netlify.app/sitemap.xml
+Sitemap: https://aayushnp.com/sitemap.xml

@@ -131,7 +131,7 @@ def card(project):
           start=200, end=340, fill=TEXT, width=max(4, int(ms * 0.07)))
     f_name, f_site = font(40), font(32, bold=False)
     d.text((208, H - 168), "Aayush Neupane", font=f_name, fill=TEXT)
-    d.text((208, H - 112), "aayushnp.netlify.app", font=f_site, fill=MUTED)
+    d.text((208, H - 112), "aayushnp.com", font=f_site, fill=MUTED)
     return img
 
 

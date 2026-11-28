@@ -21,6 +21,34 @@ const SOCIALS_BASE = [
   { key: 'fb', cls: 'social-fb', label: 'Facebook', href: 'https://www.facebook.com/khatra.manxey.071129', Icon: Facebook },
 ];
 
+// Placeholder copy: replace these with real client words and remove `sample`.
+const TESTIMONIALS = [
+  {
+    quote:
+      'Aayush took a rough idea and shipped something we could actually run the business on. Clear updates, no surprises.',
+    name: 'Crystal Cabin Detailing',
+    role: 'Detailing studio, Canada',
+    logo: '/assets/images/clients/crystal-cabin.webp',
+    sample: true,
+  },
+  {
+    quote:
+      'Fast, responsive, and easy to work with. The booking flow just works, and the handover was painless.',
+    name: 'Cup & Guff',
+    role: 'Kitchen & night delivery, Damak',
+    logo: '/assets/images/clients/cup-and-guff.webp',
+    sample: true,
+  },
+  {
+    quote:
+      'He picked up a half-finished build, explained the tradeoffs, and delivered on time.',
+    name: 'Excurion',
+    role: 'Virtual classroom',
+    logo: '/assets/images/clients/excurion.webp',
+    sample: true,
+  },
+];
+
 function Portrait() {
   return (
     <figure data-reveal className="group relative mt-9 max-w-xs">
@@ -73,7 +101,7 @@ export default function About({ profile, whatsapp, sinceYear }) {
 
   return (
     <section id="about" ref={rootRef} className="scroll-mt-20 border-t border-border">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-24 md:py-32 lg:grid-cols-[40%_60%] lg:gap-14">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 pt-24 pb-12 md:pt-32 md:pb-16 lg:grid-cols-[40%_60%] lg:gap-14">
         <div>
           <p
             data-reveal
@@ -183,6 +211,52 @@ export default function About({ profile, whatsapp, sinceYear }) {
             </ul>
           </div>
           <span className="sr-only">{profile?.location || ''}</span>
+        </div>
+      </div>
+      <div className="mx-auto w-full max-w-6xl px-6 pb-24 md:pb-32">
+        <div data-reveal className="mt-2">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted">
+              Kind words
+            </p>
+            <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-muted/70">
+              Sample quotes (replace with real ones)
+            </p>
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {TESTIMONIALS.map(({ quote, name, role, sample, logo }) => (
+              <figure
+                key={`${name}-${quote}`}
+                className="relative rounded-xl border border-border bg-elevated p-6"
+              >
+                {sample && (
+                  <span className="absolute right-4 top-4 rounded-full border border-border px-2 py-0.5 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-muted">
+                    Sample
+                  </span>
+                )}
+                <blockquote className="font-display text-xl leading-snug text-text">
+                  &ldquo;{quote}&rdquo;
+                </blockquote>
+                <figcaption className="mt-5 flex items-center gap-3 border-t border-border pt-4 text-sm">
+                  {logo ? (
+                    <img
+                      src={withBase(logo)}
+                      alt={`${name} logo`}
+                      className="h-10 w-10 shrink-0 rounded-lg border border-border bg-base object-contain p-1"
+                    />
+                  ) : (
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-dashed border-border font-mono text-[0.5rem] uppercase tracking-[0.08em] text-muted/60">
+                      Logo
+                    </span>
+                  )}
+                  <span className="min-w-0">
+                    <span className="font-semibold text-text">{name}</span>
+                    <span className="mt-0.5 block text-muted">{role}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>

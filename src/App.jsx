@@ -294,7 +294,7 @@ function syncProjectJsonLd(project, url, image) {
     author: {
       '@type': 'Person',
       name: 'Aayush Neupane',
-      url: 'https://aayushnp.netlify.app/',
+      url: 'https://aayushnp.com/',
     },
     keywords: (project.techStack || []).join(', '),
   });
@@ -338,8 +338,18 @@ export default function App() {
   const [featured, setFeatured] = useState([]);
   const [ready, setReady] = useState(false);
   const [entered, setEntered] = useState(false);
+
+  /* Tell the hero its stage is clear: the MacBook's intro waits for this so
+   * none of it plays behind the loading curtain. */
+  useEffect(() => {
+    if (!entered) return;
+    document.documentElement.dataset.entered = '1';
+    window.dispatchEvent(new Event('an:entered'));
+  }, [entered]);
   const [dataReady, setDataReady] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const navLockRef = useRef(false);
+  const navLockTimerRef = useRef(null);
   const [route, setRoute] = useState(routeFromHash);
   // Bumped whenever a lazy home section mounts, so the nav observer below
   // re-attaches to sections that did not exist on first paint.
@@ -577,6 +587,18 @@ export default function App() {
 
   const handleNav = useCallback(
     (href) => {
+      // Reflect the click immediately in the nav's active state, instead of
+      // waiting for the scroll observer to catch up.
+      if (!href.startsWith('#/')) {
+        const id = href.replace(/^#/, '');
+        if (id) setActiveSection(id);
+        navLockRef.current = true;
+        if (navLockTimerRef.current) window.clearTimeout(navLockTimerRef.current);
+        navLockTimerRef.current = window.setTimeout(() => {
+          navLockRef.current = false;
+          navLockTimerRef.current = null;
+        }, 1600);
+      }
       if (href.startsWith('#/')) {
         killTriggers();
         scrollTopImmediate();
@@ -810,6 +832,7 @@ export default function App() {
     if (!dataReady || isGallery || isProjects || isLinks || isColophon || isDetail || isUnknown) return;
     const observer = new IntersectionObserver(
       (entries) => {
+        if (navLockRef.current) return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) setActiveSection(entry.target.id);
         });

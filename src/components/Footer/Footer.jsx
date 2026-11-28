@@ -36,16 +36,14 @@ export default function Footer() {
               scrollToTop();
             }}
             aria-label="Aayush Neupane, back to top"
-            className="group flex items-end gap-0 font-mono text-sm font-bold uppercase leading-none tracking-[0.2em] text-text transition-colors hover:text-accent"
+            className="group flex items-center gap-1.5 font-syne text-[clamp(1.1rem,1.5vw,1.4rem)] font-extrabold uppercase leading-none tracking-[0.02em] text-text transition-colors hover:text-accent"
           >
-            <LogoMark className="h-9 w-9 translate-y-[7px]" imgClassName="brand-mark" />
-            <span className="-ml-[4px] inline-flex items-baseline gap-[9px] pb-[3px] leading-none">
-              <span
-                aria-hidden="true"
-                className="inline-block h-[4px] w-[4px] shrink-0 rounded-full bg-accent"
-              />
-              <span className="leading-none">Neupane</span>
-            </span>
+            <LogoMark className="h-10 w-10" imgClassName="brand-mark" />
+            <span
+              aria-hidden="true"
+              className="inline-block h-[5px] w-[5px] shrink-0 rounded-full bg-accent"
+            />
+            <span className="leading-none">Neupane</span>
           </a>
           <ul aria-label="Social links" className="flex items-center gap-2">
             {SOCIALS.map(({ label, href, Icon, brand }) => (
@@ -97,7 +95,7 @@ export default function Footer() {
           <p>
             © {year}{' '}
             <a
-              href="https://aayushnp.netlify.app/"
+              href="https://aayushnp.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-text underline-offset-4 hover:underline"

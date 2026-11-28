@@ -1986,7 +1986,9 @@ a,
    * caps disappear; flatten the camera and give the machine more width. */
   .hero-device { --lap-w: 18.5rem; --lap-shift: -0.3rem; }
   .hero-laptop { transform: rotateX(-24deg) rotateY(-8deg) translateY(2cqw); }
-  .hero-laptop-key { font-size: 2.2cqw; }
+  .hero-laptop-key,
+  .hero-laptop-key.is-word,
+  .hero-laptop-cluster .hero-laptop-key { font-size: 8px; }
 }
 
 /* Footer social buttons light up in each brand's color on hover */.social-btn {
@@ -2088,7 +2090,6 @@ html.light .tone::after {
   .hero-intro-facts {
     opacity: 1 !important;
   }
-  .hero-intro-mask { transform: scaleX(1) !important; animation: none !important; }
   .hero-shell { animation: none !important; }
 }
 

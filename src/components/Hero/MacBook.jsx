@@ -278,7 +278,7 @@ export default function MacBook({
     const onEntered = () => setBooted(true);
     window.addEventListener('an:entered', onEntered);
     /* a route swap or a cached boot can skip the event; never stall for it */
-    const fallback = setTimeout(() => setBooted(true), fastIntro ? 2000 : 8000);
+    const fallback = setTimeout(() => setBooted(true), 8000);
     return () => {
       window.removeEventListener('an:entered', onEntered);
       clearTimeout(fallback);
@@ -291,10 +291,11 @@ export default function MacBook({
   }, [booted, stage, fastIntro]);
   useEffect(() => {
     if (stage !== 'hello') return undefined;
-    /* the draw takes 2.2s; lift as it lands instead of leaving a dead beat */
-    const t = setTimeout(() => setStage('welcome'), fastIntro ? 500 : 2600);
+    /* the draw takes 2.2s; lift as it lands instead of leaving a dead beat.
+     * Never speed this up on touch — the reveal is the hero, not decoration. */
+    const t = setTimeout(() => setStage('welcome'), 2600);
     return () => clearTimeout(t);
-  }, [stage, fastIntro]);
+  }, [stage]);
   useEffect(() => {
     const el = laptopRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;

@@ -71,15 +71,15 @@ export default function Navbar({ links, activeSection, onNavClick, isGallery, ro
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6"
+        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-3 sm:px-6"
       >
         <a
           href="#home"
           onClick={(e) => go(e, '#home')}
           aria-label="Aayush Neupane, home"
-          className="group flex items-center gap-1.5 font-syne text-[clamp(1.1rem,1.5vw,1.4rem)] font-extrabold uppercase leading-none tracking-[0.02em] text-text transition-colors hover:text-accent"
+          className="group flex items-center gap-1.5 font-syne text-[clamp(1.1rem,1.5vw,1.4rem)] font-extrabold uppercase leading-none tracking-[0.02em] text-text transition-colors hover:text-accent max-sm:gap-1 max-sm:text-[0.95rem]"
         >
-          <LogoMark className="h-10 w-10" imgClassName="brand-mark" eager />
+          <LogoMark className="h-10 w-10 max-sm:h-8 max-sm:w-8" imgClassName="brand-mark" eager />
           <span
             aria-hidden="true"
             className="inline-block h-[5px] w-[5px] shrink-0 rounded-full bg-accent"
@@ -105,7 +105,7 @@ export default function Navbar({ links, activeSection, onNavClick, isGallery, ro
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <span className="block">
+          <span className="block max-sm:hidden">
             <AccentPicker />
           </span>
           <ThemeToggle />
@@ -126,7 +126,7 @@ export default function Navbar({ links, activeSection, onNavClick, isGallery, ro
         createPortal(
           <div
             ref={overlayRef}
-            className="fixed inset-0 z-40 flex flex-col overscroll-contain bg-bg px-6 pb-10 pt-24 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-bg px-6 pb-10 pt-24 lg:hidden"
           >
           <nav aria-label="Mobile" className="flex flex-col">
             {items.map((item, i) => {

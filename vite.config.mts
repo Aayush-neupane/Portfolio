@@ -3,6 +3,8 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 /**
  * Preloads the two above-the-fold woff2 fonts (body sans + display serif) so
  * first paint starts fetching them before the CSS chunk arrives. Asset names
@@ -48,7 +50,7 @@ function fontPreload(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), fontPreload()],
+  plugins: [react(), tailwindcss(), fontPreload(), cloudflare()],
   // Relative base: works at a domain root (Netlify) and under a subpath
   // (GitHub Pages /Portfolio/) without rebuilding.
   base: './',

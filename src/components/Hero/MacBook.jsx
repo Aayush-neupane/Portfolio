@@ -107,7 +107,7 @@ function Keycap({ k, lit, pressed, onPress }) {
       tabIndex={-1}
       className={`hero-laptop-key${k.label.length > 1 ? ' is-word' : ''}${pressed ? ' is-pressed' : ''}`}
       style={{ '--key-w': k.w ?? 1 }}
-      onClick={() => {
+      onPointerDown={() => {
         onPress(k.value);
       }}
       aria-label={k.label}
@@ -216,8 +216,18 @@ export default function MacBook({
     [available, reply, nowText, nowSub, nowProjectId, onProject, projects]
   );
 
+  // Touch devices have no hover to "wake" the machine; a long intro just
+  // reads as a black, dead screen, so they open on the finished desktop.
+  // matchMedia('(hover:none)') alone misses some iOS Safari versions, so also
+  // fall back to touch capability.
+  const touchDevice =
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(hover: none)').matches ||
+      'ontouchstart' in window ||
+      (navigator.maxTouchPoints || 0) > 0);
+  const fastIntro = touchDevice;
   const [view, setView] = useState('desktop');
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(fastIntro);
 
   const [win, setWin] = useState('open');
   const [zoom, setZoom] = useState(false);
@@ -276,15 +286,15 @@ export default function MacBook({
   }, [booted]);
   useEffect(() => {
     if (!booted || stage !== 'wallpaper') return undefined;
-    const t = setTimeout(() => setStage('hello'), 900);
+    const t = setTimeout(() => setStage('hello'), fastIntro ? 150 : 900);
     return () => clearTimeout(t);
-  }, [booted, stage]);
+  }, [booted, stage, fastIntro]);
   useEffect(() => {
     if (stage !== 'hello') return undefined;
     /* the draw takes 2.2s; lift as it lands instead of leaving a dead beat */
-    const t = setTimeout(() => setStage('welcome'), 2600);
+    const t = setTimeout(() => setStage('welcome'), fastIntro ? 500 : 2600);
     return () => clearTimeout(t);
-  }, [stage]);
+  }, [stage, fastIntro]);
   useEffect(() => {
     const el = laptopRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;
@@ -323,7 +333,7 @@ export default function MacBook({
           timer = window.setTimeout(step, 900);
           return;
         }
-        timer = window.setTimeout(step, 38);
+        timer = window.setTimeout(step, fastIntro ? 22 : 38);
         return;
       }
       /* beat two: facts on the line below, typed, held, erased, replaced */
@@ -334,15 +344,15 @@ export default function MacBook({
         setFactsText(phrase.slice(0, chars));
         if (chars >= phrase.length) {
           phase = 'hold';
-          timer = window.setTimeout(step, 2000);
+          timer = window.setTimeout(step, fastIntro ? 1200 : 2000);
           return;
         }
-        timer = window.setTimeout(step, 42 + Math.random() * 32);
+        timer = window.setTimeout(step, fastIntro ? 24 : 42 + Math.random() * 32);
         return;
       }
       if (phase === 'hold') {
         phase = 'erase';
-        timer = window.setTimeout(step, 380);
+        timer = window.setTimeout(step, fastIntro ? 200 : 380);
         return;
       }
       chars -= 1;
@@ -353,22 +363,27 @@ export default function MacBook({
         timer = window.setTimeout(step, 360);
         return;
       }
-      timer = window.setTimeout(step, 24);
+      timer = window.setTimeout(step, fastIntro ? 14 : 24);
     };
 
     /* the hello needs a beat to settle before the welcome arrives under it */
-    timer = window.setTimeout(step, 950);
+    timer = window.setTimeout(step, fastIntro ? 150 : 950);
     return () => {
       alive = false;
       window.clearTimeout(timer);
     };
-  }, [stage]);
+  }, [stage, fastIntro]);
   /* pointer is over the machine, and the display's own pointer is showing */
   const [engaged, setEngaged] = useState(false);
   const laptopRef = useRef(null);
   const visibleRef = useRef(true);
   const pressRef = useRef(null);
 
+  // On touch there is no reason to shut the lid: a stray tap on the menubar
+  // or window bar used to drop the aluminium back over the display.
+  const closeLid = () => {
+    if (!fastIntro) setOpen(false);
+  };
   const frame = frames.find((f) => f.key === view) || frames[0];
   const frameIndex = Math.max(0, frames.findIndex((f) => f.key === view));
   const dock = useMemo(
@@ -666,7 +681,7 @@ export default function MacBook({
       push('rm: permission denied (and a good thing too)', 'dim');
     } else if (name === 'exit') {
       push('closing the lid…', 'dim');
-      setOpen(false);
+      closeLid();
     } else if (name === 'man') {
       const topic = args[0];
       const docs = {
@@ -724,12 +739,12 @@ export default function MacBook({
   };
 
   const press = (value, raw = false) => {
-    if (value == null) return;
+    if (value == null || fastIntro) return;
     const key = String(value).toLowerCase();
     setPressedKey(key);
     window.setTimeout(() => setPressedKey((v) => (v === key ? null : v)), 140);
     if (value === 'power') {
-      setOpen((o) => !o);
+      setOpen((o) => (fastIntro ? true : !o));
       return;
     }
     if (!open) return;
@@ -800,11 +815,15 @@ export default function MacBook({
   useEffect(() => {
     if (!engaged) return undefined;
     const onKey = (event) => {
+      if (fastIntro) return;
       const target = event.target;
       const tag = target && target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      // Never hijack keys aimed at real controls (nav, buttons, dialogs).
+      // Never hijack keys aimed at real controls — but the laptop's own
+      // buttons (keycaps, dock, window bar) keep focus after a click, so they
+      // must not cut off physical typing.
       if (target && typeof target.closest === 'function' &&
+          !target.closest('.hero-laptop') &&
           target.closest('a, button, [role="button"], [contenteditable="true"]')) return;
       /* modifier + 1/2 switches apps; 0 goes back to the desktop */
       const appKey = { Digit1: 'aurora', Digit2: 'term', Digit0: 'desktop' }[event.code];
@@ -841,9 +860,10 @@ export default function MacBook({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [engaged]);
+  }, [engaged, fastIntro]);
 
   const showFrame = (key) => {
+    if (fastIntro && (key === 'aurora' || key === 'term')) return;
     setView(key);
     setWin('open');
   };
@@ -959,7 +979,7 @@ export default function MacBook({
                 ) : null}
                 {chromeShown ? (
                   <div className="hero-shell">
-                <div className="hero-menubar" onClick={() => setOpen(false)} title="Close laptop lid">
+                <div className="hero-menubar" onClick={closeLid} title="Close laptop lid">
                   <div className="hero-menubar-left">
                     <button
                       type="button"
@@ -971,15 +991,17 @@ export default function MacBook({
                       <BrandMark className="hero-menubar-mark" />
                       aayushnp.com
                     </button>
-                    <button
-                      type="button"
-                      className="hero-menubar-apps"
-                      onClick={(e) => { e.stopPropagation(); setAppGrid((v) => !v); }}
-                      aria-label="Open app launcher"
-                      title="Apps"
-                    >
-                      Apps
-                    </button>
+                    {!fastIntro ? (
+                      <button
+                        type="button"
+                        className="hero-menubar-apps"
+                        onClick={(e) => { e.stopPropagation(); setAppGrid((v) => !v); }}
+                        aria-label="Open app launcher"
+                        title="Apps"
+                      >
+                        Apps
+                      </button>
+                    ) : null}
                   </div>
                   <span className="hero-menubar-meta">
                     <span aria-hidden="true" className="hero-battery">
@@ -990,7 +1012,7 @@ export default function MacBook({
                 </div>
 
                 <div className={`hero-desktop${zoom ? ' is-zoom' : ''}`}>
-                  {win === 'closed' || view === 'desktop' ? null : view === 'term' ? (
+                  {win === 'closed' || view === 'desktop' || (fastIntro && (view === 'term' || view === 'aurora')) ? null : view === 'term' ? (
                     <div className="hero-window hero-window-term">
                       <WindowBar
                         title={title}
@@ -998,7 +1020,7 @@ export default function MacBook({
                         onClose={() => setWin('closed')}
                         onNext={nextFrame}
                         onZoom={() => setZoom((z) => !z)}
-                        onLidClose={() => setOpen(false)}
+                        onLidClose={closeLid}
                       />
                       <div className="hero-term-body" role="log" aria-live="polite" aria-atomic="false">
                         {log.map((line, i) => (
@@ -1023,7 +1045,7 @@ export default function MacBook({
                         onClose={() => setWin('closed')}
                         onNext={nextFrame}
                         onZoom={() => setZoom((z) => !z)}
-                        onLidClose={() => setOpen(false)}
+                        onLidClose={closeLid}
                       />
                       <div className="hero-chat-body" ref={chatBodyRef}>
                         {chatLog.map((m, i) => (
@@ -1081,7 +1103,7 @@ export default function MacBook({
                         onClose={() => setWin('closed')}
                         onNext={nextFrame}
                         onZoom={() => setZoom((z) => !z)}
-                        onLidClose={() => setOpen(false)}
+                        onLidClose={closeLid}
                       />
                       <div key={frame.key} className="hero-window-body">
                         <p className="hero-window-head">{frame.title}</p>
@@ -1144,7 +1166,7 @@ export default function MacBook({
                 ) : null}
               </div>
 
-              {appGrid ? (
+              {appGrid && !fastIntro ? (
                 <div className="hero-appgrid" role="dialog" aria-label="App launcher">
                   <div className="hero-appgrid-grid">
                     {dock.map(({ key, label, Icon }) => (
@@ -1179,7 +1201,7 @@ export default function MacBook({
           <button
             type="button"
             className="hero-laptop-lid-back"
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => setOpen((o) => (fastIntro ? true : !o))}
             tabIndex={open ? -1 : 0}
             aria-label={open ? 'Close the laptop' : 'Open the laptop'}
           >
@@ -1231,7 +1253,7 @@ export default function MacBook({
             </div>
           </div>
 
-          {chromeShown && open ? (
+          {chromeShown && open && !fastIntro ? (
             <>
               <button
                 type="button"

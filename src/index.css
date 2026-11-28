@@ -357,12 +357,15 @@ html.light .hero-card {
    * and open a 250px gap under the deck on a single-column layout */
   font-size: calc(var(--lap-w) / 100);
   max-width: var(--lap-w);
+  /* the cqw container lives here, not on .hero-laptop: Safari flattens
+   * preserve-3d on an element that also has container-type. */
+  container-type: inline-size;
   margin-inline: auto;
   padding-bottom: calc(50em + 0.35rem);
 }
 @media (max-width: 640px) {
   /* the machine carries the hero on a phone, so it earns a little more space */
-  .hero-device-float { padding-bottom: calc(46em + 0.35rem); }
+  .hero-device-float { padding-bottom: calc(28em + 0.35rem); }
 }
 .hero-device-face {
   box-shadow: 0 30px 60px -40px oklch(0 0 0 / 0.85);
@@ -387,14 +390,14 @@ html.light .hero-card {
   --lap-deck-line: oklch(1 0 0 / 0.09);
   --lap-key: oklch(0.21 0.004 250);
   --lap-key-gap: oklch(0.13 0.004 250);
-  --lap-ink: oklch(0.94 0.004 250);
-  --lap-dim: oklch(0.67 0.012 250);
+  --lap-ink: #f0f0f5;
+  --lap-dim: #b0b0ba;
   --lap-panel: oklch(0.14 0.012 285 / 0.88);
   --lap-line: oklch(1 0 0 / 0.11);
   --lap-shadow: 0 26px 50px -32px oklch(0 0 0 / 0.9);
   --lap-key-hi: oklch(0.31 0.004 250);
   --lap-key-low: oklch(0.12 0.004 250);
-  --lap-key-label: oklch(0.82 0.008 250 / 0.55);
+  --lap-key-label: #d4d4dc;
   --lap-key-glow: oklch(0.97 0.03 78);
   --lap-logo: oklch(0.19 0.005 250);
   --lap-depth: 1.3cqw;
@@ -406,7 +409,6 @@ html.light .hero-card {
   width: 100%;
   max-width: var(--lap-w);
   margin-inline: auto;
-  container-type: inline-size;
   transform-style: preserve-3d;
   /* one camera for the whole machine: high enough to see the deck keys, turned
    * left so the AI and terminal keys sit clear of the lid. Negative X lifts the
@@ -447,7 +449,7 @@ html.light .hero-laptop::after {
   .hero-device { --lap-w: 24rem; --lap-shift: 2rem; }
 }
 @media (max-width: 640px) {
-  .hero-device { --lap-w: 19rem; --lap-shift: 0.35rem; }
+  .hero-device { --lap-w: 17rem; --lap-shift: -0.6rem; }
 }
 
 html.light .hero-laptop {
@@ -463,7 +465,7 @@ html.light .hero-laptop {
   --lap-key-hi: #4a4a4f;
   --lap-key-low: #1f1f23;
   --lap-key-gap: #2a2a2e;
-  --lap-key-label: oklch(0.97 0 0 / 0.7);
+  --lap-key-label: #f7f7f7;
   --lap-key-glow: oklch(0.99 0 0 / 0.9);
   --lap-logo: #8a8a90;
   --lap-shadow: 0 26px 46px -32px oklch(0.3 0 0 / 0.5);
@@ -1100,6 +1102,8 @@ html.light .hero-laptop-grille {
   padding: 0 0.1cqw;
   border: 0;
   border-radius: 0.2cqw;
+  /* fallback for engines without oklch, so the caps still read as keys */
+  background: #3a3a3e;
   background: linear-gradient(180deg, var(--lap-key-hi), var(--lap-key) 58%, var(--lap-key-low));
   box-shadow:
     inset 0 0.07cqw 0 oklch(1 0 0 / 0.13),
@@ -1162,10 +1166,11 @@ html.light .hero-laptop-grille {
 .hero-laptop-cluster .hero-laptop-keyrow { flex: 1; }
 .hero-laptop-cluster .hero-laptop-key { font-size: 1.25cqw; }
 .hero-laptop-spacer { flex: 1; min-width: 0; }
-.hero-laptop-key:hover { filter: brightness(1.12); transform: translateY(-0.08cqw); }
+/* Keep the hit target still: moving a key on hover/press inside the tilted
+ * 3D deck makes the pointer fall off it and the cursor flicker. */
+.hero-laptop-key:hover { filter: brightness(1.12); }
 .hero-laptop-key:active,
 .hero-laptop-key.is-pressed {
-  transform: translateY(0.13cqw) scale(0.97);
   filter: brightness(0.86);
   box-shadow:
     inset 0 0.1cqw 0.22cqw oklch(0 0 0 / 0.6),
@@ -1556,6 +1561,7 @@ html.light .hero-laptop-lip {
   width: 48%;
   height: auto;
   overflow: visible;
+  color: #faf7ef;
   color: oklch(0.98 0.02 80);
   filter: drop-shadow(0 0.1cqw 0.2cqw oklch(0 0 0 / 0.55))
     drop-shadow(0 0.2cqw 0.7cqw oklch(0 0 0 / 0.4));
@@ -1572,10 +1578,14 @@ html.light .hero-laptop-lip {
 .hero-intro-mask {
   transform-box: fill-box;
   transform-origin: left center;
-  transform: scaleX(0);
-  animation: helloReveal 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  /* visible by default: if Safari skips the animation, the hello still shows */
+  transform: scaleX(1);
+  animation: helloReveal 2.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
-@keyframes helloReveal { to { transform: scaleX(1); } }
+@keyframes helloReveal {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 .hero-intro-welcome {
   position: absolute;
   left: 0;
@@ -1590,6 +1600,7 @@ html.light .hero-laptop-lip {
   font-size: 4.4cqw;
   line-height: 1.2;
   letter-spacing: 0.015em;
+  color: #f6f2ea;
   color: oklch(0.96 0.015 80);
   /* a dark halo, so the line stays legible where it crosses bright snow */
   text-shadow:
@@ -1597,7 +1608,8 @@ html.light .hero-laptop-lip {
     0 0.12cqw 0.35cqw oklch(0 0 0 / 0.9),
     0 0 1.1cqw oklch(0 0 0 / 0.75),
     0 0 2cqw oklch(0 0 0 / 0.5);
-  animation: introWelcome 0.7s cubic-bezier(0.22, 0.61, 0.24, 1) both;
+  opacity: 1;
+  animation: introWelcome 0.7s cubic-bezier(0.22, 0.61, 0.24, 1);
 }
 @keyframes introWelcome {
   from { opacity: 0; transform: translate3d(0, 2.4cqw, 0); }
@@ -1621,12 +1633,14 @@ html.light .hero-laptop-lip {
   font-size: 2.6cqw;
   line-height: 1.4;
   letter-spacing: 0.03em;
+  color: #ffffff;
   color: oklch(0.99 0 0);
   text-shadow:
     0 0.1cqw 0.2cqw oklch(0 0 0 / 0.95),
     0 0.15cqw 0.45cqw oklch(0 0 0 / 0.8),
     0 0 1.3cqw oklch(0 0 0 / 0.6);
-  animation: introWelcome 0.7s cubic-bezier(0.22, 0.61, 0.24, 1) both;
+  opacity: 1;
+  animation: introWelcome 0.7s cubic-bezier(0.22, 0.61, 0.24, 1);
 }
 .hero-intro-facts .hero-laptop-caret {
   width: 0.3cqw;
@@ -1964,10 +1978,15 @@ a,
 [role='tab'] {
   touch-action: manipulation;
 }
-@media (hover: none) {
+@media (max-width: 640px) {
   .nav-link::after {
     display: none;
   }
+  /* On a phone the deck is seen from above at a steeper angle and the tiny
+   * caps disappear; flatten the camera and give the machine more width. */
+  .hero-device { --lap-w: 18.5rem; --lap-shift: -0.3rem; }
+  .hero-laptop { transform: rotateX(-24deg) rotateY(-8deg) translateY(2cqw); }
+  .hero-laptop-key { font-size: 2.2cqw; }
 }
 
 /* Footer social buttons light up in each brand's color on hover */.social-btn {
@@ -2032,6 +2051,74 @@ html.light .tone::after {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E"),
     linear-gradient(135deg, rgba(177, 58, 56, 0.1), rgba(255, 255, 255, 0.08) 70%);
+}
+
+/* Safari before 16 has no cqw units: every laptop measurement collapses, so
+ * give it a px-sized version of the same machine. */
+@supports not (width: 1cqw) {
+  .hero-laptop { --lap-depth: 4px; --lap-base-h: 180px; }
+  .hero-laptop-lid { padding: 3px 4px 4px; border-radius: 12px; }
+  .hero-laptop-base { height: 180px; }
+  .hero-laptop-well { padding: 5px 6px; }
+  .hero-laptop-screen { border-radius: 6px; }
+  .hero-laptop-notch { display: none; }
+  .hero-laptop-key { font: 600 8px/1 var(--font-mono); }
+  .hero-laptop-key.is-word,
+  .hero-laptop-cluster .hero-laptop-key { font-size: 6px; }
+  .hero-menubar { padding: 5px 7px; font-size: 7px; }
+  .hero-window-title,
+  .hero-window-count,
+  .hero-term-body { font-size: 8px; }
+  .hero-intro-welcome { font-size: 16px; }
+  .hero-intro-facts { font-size: 10px; }
+}
+
+/* Keep the display visible on touch devices regardless of lid/intro state:
+ * some iOS Safari builds apply the closed-lid opacity after the lid opens. */
+@media (max-width: 640px) {
+  .hero-laptop-wall,
+  .hero-laptop-ui,
+  .hero-shell,
+  .hero-intro,
+  .hero-intro-welcome,
+  .hero-intro-facts {
+    opacity: 1 !important;
+  }
+  .hero-intro-mask { transform: scaleX(1) !important; animation: none !important; }
+  .hero-shell { animation: none !important; }
+}
+
+/* Safari clips the screen's children to nothing when overflow:hidden meets the
+ * 3D transforms; drop the clip on phones. */
+@media (max-width: 640px) {
+  .hero-laptop-screen {
+    overflow: visible;
+    isolation: auto;
+    border-radius: 0;
+  }
+}
+
+/* Mobile/WebKit hardening: when the lid is open its aluminium back can render
+ * in front of the display in Safari, hiding the whole screen. */
+@media (max-width: 640px) {
+  /* Keep the screen visible even if React thinks the lid is closed. */
+  .hero-laptop.is-closed .hero-laptop-wall,
+  .hero-laptop.is-closed .hero-laptop-ui {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-laptop.is-closed .hero-laptop-lid {
+    transform: rotateX(29deg) !important;
+  }
+  .hero-laptop-lid-back { display: none !important; }
+  .hero-laptop-key { color: #ffffff; font-size: 8px; }
+  .hero-menubar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .hero-intro-welcome,
+  .hero-intro-facts,
+  .hero-intro-hello { color: #ffffff !important; }
 }
 
 /* Print: clean résumé-friendly output */

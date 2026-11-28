@@ -358,6 +358,11 @@ export default function App() {
   // Flipped on the first section navigation: mounts every lazy section so
   // nav jumps always have a live target (the scroll retry covers chunk load).
   const [forceMount, setForceMount] = useState(false);
+  useEffect(() => {
+    const mountAll = () => setForceMount(true);
+    window.addEventListener('an:force-mount', mountAll);
+    return () => window.removeEventListener('an:force-mount', mountAll);
+  }, []);
 
   const isGallery = route === GALLERY_ROUTE || route.startsWith(`${GALLERY_ROUTE}/`);
   const galleryPhotoId = isGallery ? galleryPhotoIdFromRoute(route) : null;
@@ -785,10 +790,12 @@ export default function App() {
         seen = false;
       }
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const touch = window.matchMedia('(hover: none)').matches;
       // One full orbit beat on first visit, a short one on return, then the
       // page is already mounted behind the loader, which dissolves over it.
-      const minWait = reduced ? 0 : seen ? 400 : 950;
-      const exitMs = reduced ? 0 : 650;
+      // Touch devices skip most of it: a long curtain reads as a dead screen.
+      const minWait = reduced ? 0 : touch ? 300 : seen ? 400 : 950;
+      const exitMs = reduced ? 0 : touch ? 250 : 650;
       const wait = Math.max(0, minWait - (Date.now() - started));
       setTimeout(() => {
         if (cancelled) return;
@@ -830,20 +837,21 @@ export default function App() {
 
   useEffect(() => {
     if (!dataReady || isGallery || isProjects || isLinks || isColophon || isDetail || isUnknown) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (navLockRef.current) return;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: '-40% 0px -55% 0px' }
-    );
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    // Derive the active link from scroll position: a narrow IO band misses
+    // sections during fast/lenis scrolling and lags one section behind.
+    const update = () => {
+      if (navLockRef.current) return;
+      const y = window.scrollY + 140;
+      let current = 'home';
+      SECTION_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top + window.scrollY <= y) current = id;
+      });
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, [dataReady, isGallery, isProjects, isLinks, isColophon, isDetail, isUnknown, route, mountedTick]);
 
   useEffect(() => {

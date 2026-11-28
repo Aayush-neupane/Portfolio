@@ -39,12 +39,12 @@ SKILLS = [
 ]
 
 PROJECTS = [
-    ("Signature", "Draw-and-download signature pad (React, Canvas API)",
-     "https://signature38.netlify.app/"),
     ("Crystal Cabin Detailing", "Business site with online booking (React, Node.js)",
      "https://crystalcabindetailing.ca/"),
-    ("RC Panel", "Vehicle HMI cockpit interface (React)",
-     "https://aurora-hmi.netlify.app/"),
+    ("Pana", "Zero-code website builder (Next.js, TypeScript)",
+     "https://pana.it.com/"),
+    ("Cup & Guff", "Kitchen & night delivery site (React)",
+     "https://cupnguff.com.np/"),
 ]
 
 

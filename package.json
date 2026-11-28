@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/require-content-key.mjs",
     "build": "vite build && node scripts/prerender-projects.mjs",
-    "preview": "vite preview",
+    "preview": "npm run build && wrangler dev",
     "gallery:variants": "node scripts/generate-gallery-variants.mjs",
-    "gallery:og": "node scripts/generate-gallery-og.mjs"
+    "gallery:og": "node scripts/generate-gallery-og.mjs",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name aayushnp --branch main"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
@@ -21,9 +23,11 @@
     "zod": "^3.22.4"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.2",
     "@tailwindcss/vite": "^4.0.0",
     "@vitejs/plugin-react": "^3.1.0",
     "tailwindcss": "^4.0.0",
-    "vite": "^6.0.0"
+    "vite": "^6.0.0",
+    "wrangler": "^4.169.0"
   }
 }

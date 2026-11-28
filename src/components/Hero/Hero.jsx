@@ -76,7 +76,7 @@ export default function Hero({ profile, now, onProject, stats, projects = [] }) 
     <section id="home" ref={rootRef} className="relative overflow-hidden">
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 pb-24 pt-[clamp(6.5rem,15vh,10rem)] md:pb-28 lg:grid-cols-[1.2fr_0.8fr]">
-        <div>
+        <div className="order-2 lg:order-1">
           <h1
             data-reveal
             className="mt-4 font-syne text-[clamp(2.7rem,6.6vw,5.25rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-text xl:mt-6"
@@ -156,7 +156,7 @@ export default function Hero({ profile, now, onProject, stats, projects = [] }) 
           </dl>
         </div>
 
-        <div data-reveal data-parallax className="relative lg:pr-3">
+        <div data-reveal data-parallax className="relative order-1 lg:order-2 lg:pr-3">
           <div
             className="hero-device relative"
             style={{ transformStyle: 'preserve-3d', perspective: '2400px' }}

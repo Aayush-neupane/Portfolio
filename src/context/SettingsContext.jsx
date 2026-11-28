@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const SettingsContext = createContext({
-  theme: 'light',
+  theme: 'dark',
   toggleTheme: () => {},
   accent: 'crimson',
   setAccent: () => {},
@@ -75,9 +75,9 @@ export const useSettings = () => useContext(SettingsContext);
 export function SettingsProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('an-theme') || 'light';
+      return localStorage.getItem('an-theme') || 'dark';
     } catch {
-      return 'light';
+      return 'dark';
     }
   });
   const [accent, setAccentState] = useState(() => {

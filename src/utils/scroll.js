@@ -35,6 +35,9 @@ export function scrollToTarget(selector) {
   // Below-fold sections mount on approach: retry briefly while their chunk
   // loads instead of dropping the navigation.
   if (typeof selector !== 'string') return;
+  // A click from the top can never reach a section that mounts on approach.
+  // Ask App to mount every lazy section so the target actually exists.
+  window.dispatchEvent(new Event('an:force-mount'));
   let tries = 0;
   const id = setInterval(() => {
     const el = document.querySelector(selector);

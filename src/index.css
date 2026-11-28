@@ -2096,6 +2096,16 @@ html.light .tone::after {
     isolation: auto;
     border-radius: 0;
   }
+  /* Flatten the 3D rig on phones: iOS Safari can fail to paint the screen's
+   * children when preserve-3d is involved. */
+  .hero-device,
+  .hero-device-face,
+  .hero-laptop,
+  .hero-laptop-lid,
+  .hero-laptop-screen {
+    transform: none !important;
+    transform-style: flat !important;
+  }
   /* Keep the UI layer above the wallpaper on iOS Safari. */
   .hero-laptop-ui {
     z-index: 10 !important;

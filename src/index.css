@@ -2139,6 +2139,16 @@ html.light .tone::after {
   .hero-intro-hello { color: #ffffff !important; }
 }
 
+/* The hello reveal is the one animation we keep even when the visitor prefers
+ * reduced motion — it is the hero's signature, not a decorative flourish. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro-mask {
+    animation: helloReveal 2.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    animation-duration: 2.2s !important;
+    transform: scaleX(1) !important;
+  }
+}
+
 /* Print: clean résumé-friendly output */
 @media print {
   :root {

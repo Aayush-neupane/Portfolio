@@ -2096,11 +2096,8 @@ html.light .tone::after {
     isolation: auto;
     border-radius: 0;
   }
-  /* Flatten compositing on phones: iOS Safari can fail to paint the screen's
-   * children when preserve-3d is involved, but keep the original transforms. */
-  .hero-device,
-  .hero-device-face,
-  .hero-laptop,
+  /* Flatten compositing on the screen only: iOS Safari can fail to paint the
+   * screen's children when preserve-3d is involved, but keep the lid/base transforms. */
   .hero-laptop-lid,
   .hero-laptop-bezel,
   .hero-laptop-screen {

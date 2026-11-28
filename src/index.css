@@ -2096,6 +2096,12 @@ html.light .tone::after {
     isolation: auto;
     border-radius: 0;
   }
+  /* Keep the UI layer above the wallpaper on iOS Safari. */
+  .hero-laptop-ui {
+    z-index: 10 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Mobile/WebKit hardening: when the lid is open its aluminium back can render

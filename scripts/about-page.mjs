@@ -345,7 +345,35 @@ export function renderAbout({ site, today }) {
 <link rel="me" href="https://www.linkedin.com/in/aayushnp/" />
 <link rel="me" href="https://www.instagram.com/aayushh.np" />
 <link rel="me" href="https://www.facebook.com/khatra.manxey.071129" />
-<script>try{var t=localStorage.getItem('an-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':'dark';document.documentElement.classList.add('js');}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.classList.add('js');}</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var t = localStorage.getItem('an-theme') || 'dark';
+    root.dataset.theme = t === 'light' ? 'light' : 'dark';
+  } catch (e) { root.dataset.theme = 'dark'; }
+  root.classList.add('js');
+
+  var accents = {
+    pink: { dark: 'oklch(0.72 0.15 8)', light: 'oklch(0.55 0.16 8)' },
+    gold: { dark: 'oklch(0.76 0.12 85)', light: 'oklch(0.55 0.12 85)' },
+    yellow: { dark: 'oklch(0.82 0.16 95)', light: 'oklch(0.60 0.15 95)' },
+    teal: { dark: 'oklch(0.74 0.16 190)', light: 'oklch(0.52 0.13 190)' }
+  };
+  var aliases = { emerald: 'teal', indigo: 'plum', plum: 'pink' };
+
+  window.__applyAboutAccent = function () {
+    var theme = root.dataset.theme === 'light' ? 'light' : 'dark';
+    var name = 'crimson';
+    try { name = localStorage.getItem('an-accent') || 'crimson'; } catch (e) {}
+    name = aliases[name] || name;
+    var pair = accents[name];
+    if (pair) root.style.setProperty('--accent', pair[theme]);
+    else root.style.removeProperty('--accent');
+  };
+  window.__applyAboutAccent();
+})();
+</script>
 <script type="application/ld+json">${JSON.stringify(jsonLd, null, 2)}</script>
 <style>
   @font-face { font-family: 'Instrument Serif'; src: url('../fonts/instrument-serif.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
@@ -358,7 +386,7 @@ export function renderAbout({ site, today }) {
   :root {
     --bg: #0b0c0e; --panel: #121316; --elevated: #17181c; --text: #f0eee9;
     --muted: #9a9ca3; --dim: #6b6e75; --line: #26282d; --accent: #e0603f;
-    --accent-contrast: #0b0c0e; --glow: rgba(224, 96, 63, .16);
+    --accent-contrast: #0b0c0e; --glow: color-mix(in srgb, var(--accent) 16%, transparent);
     --grid-line: rgba(255, 255, 255, .035); --soft: rgba(224, 96, 63, .12);
     --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -369,14 +397,14 @@ export function renderAbout({ site, today }) {
   html[data-theme="light"] {
     --bg: #f1e7d1; --panel: #f7efdd; --elevated: #f5edda; --text: #292721;
     --muted: #6d675f; --dim: #938b7d; --line: #d9c8a6; --accent: #b54a2c;
-    --accent-contrast: #ffffff; --glow: rgba(181, 74, 44, .12);
+    --accent-contrast: #ffffff;
     --grid-line: rgba(41, 39, 33, .055); --soft: rgba(181, 74, 44, .1);
   }
   @media (prefers-color-scheme: light) {
     html:not([data-theme="dark"]) {
       --bg: #f1e7d1; --panel: #f7efdd; --elevated: #f5edda; --text: #292721;
       --muted: #6d675f; --dim: #938b7d; --line: #d9c8a6; --accent: #b54a2c;
-      --accent-contrast: #ffffff; --glow: rgba(181, 74, 44, .12);
+      --accent-contrast: #ffffff;
       --grid-line: rgba(41, 39, 33, .055); --soft: rgba(181, 74, 44, .1);
     }
   }
@@ -862,6 +890,7 @@ export function renderAbout({ site, today }) {
       btn.addEventListener('click', function () {
         var next = root.dataset.theme === 'light' ? 'dark' : 'light';
         root.dataset.theme = next;
+        if (window.__applyAboutAccent) window.__applyAboutAccent();
         try { localStorage.setItem('an-theme', next); } catch (e) {}
       });
     }

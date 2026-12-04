@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Facebook, Github, Instagram, Linkedin, Loader2, Mail, MapPin, MessageCircle, Send, X } from 'lucide-react';
+import { ArrowUpRight, Facebook, Github, Instagram, Linkedin, Loader2, Mail, MapPin, MessageCircle, Send, X } from 'lucide-react';
 import { useDialogFocus, inertBackground } from '../../utils/a11y.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -148,26 +148,22 @@ export default function Contact({ profile, social, whatsapp, draft, onSentClear 
       }
       return;
     }
-    const to = social?.email || profile?.email || 'contact@aayushnp.com';
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           name: data.name,
           email: data.email,
-          budget: data.budget || 'Not specified',
-          timeline: data.timeline || 'Not specified',
+          subject: data.subject,
+          budget: data.budget,
+          timeline: data.timeline,
           message: data.message,
-          _subject: data.subject || `Portfolio inquiry from ${data.name}`,
-          _autoresponse: `Hi ${data.name}, thanks for reaching out through my portfolio! I've received your message and will personally reply within 24 hours.
-
-Aayush Neupane`,
-          _honey: honeypot,
-          _captcha: 'false',
+          website: honeypot,
         }),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const result = await res.json().catch(() => null);
+      if (!res.ok || !result?.ok) throw new Error(`HTTP ${res.status}`);
       setLastSent({
         name: data.name,
         email: data.email,
@@ -186,7 +182,7 @@ Aayush Neupane`,
         /* storage unavailable */
       }
     } catch {
-      // Backend unreachable (or first-time FormSubmit activation): surface mailto fallback.
+      // Backend unreachable (or Resend not configured): surface mailto fallback.
       setFailed(true);
     }
   };
@@ -263,7 +259,7 @@ Aayush Neupane`,
     : '';
   const socials = [
     { label: 'GitHub', href: 'https://github.com/aayush-neupane', Icon: Github },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aayush-neupane-38a9b7240/', Icon: Linkedin },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aayushnp/', Icon: Linkedin },
     { label: 'Instagram', href: 'https://www.instagram.com/aayushh.np', Icon: Instagram },
   ];
 
@@ -289,17 +285,25 @@ Aayush Neupane`,
             or so.
           </p>
 
-          <div data-reveal className="mt-8 space-y-4 text-sm">
+          <div data-reveal className="mt-8">
             {email && (
               <a
                 href={`mailto:${email}?subject=${encodeURIComponent('Project inquiry from your portfolio')}`}
-                className="inline-flex items-center gap-2.5 text-text transition-colors hover:text-accent"
+                className="group flex items-center justify-between gap-4 rounded-xl border border-accent/30 bg-accent-soft/40 px-5 py-4 transition duration-200 hover:border-accent/60 hover:bg-accent-soft"
               >
-                <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
-                {email}
+                <span className="min-w-0">
+                  <span className="flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-accent">
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    Prefer email?
+                  </span>
+                  <span className="mt-1.5 block truncate font-display text-xl text-text transition-colors group-hover:text-accent sm:text-2xl">
+                    {email}
+                  </span>
+                </span>
+                <ArrowUpRight className="h-5 w-5 shrink-0 text-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
             )}
-            <p className="flex items-center gap-2.5 text-muted">
+            <p className="mt-4 flex items-center gap-2.5 text-sm text-muted">
               <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
               Jhapa, Nepal · working worldwide
             </p>
@@ -594,7 +598,7 @@ Aayush Neupane`,
             >
             <div className="flex items-start justify-between gap-4">
               <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-accent">
-                Auto-reply
+                Brief received
               </p>
               <button
                 ref={closeRef}

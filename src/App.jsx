@@ -428,7 +428,7 @@ export default function App() {
               ? `${detailProject?.title || 'Project'} | Aayush Neupane`
               : isUnknown
                 ? 'Lost | Aayush Neupane'
-                : 'Aayush Neupane';
+                : 'Aayush Neupane (Aayush NP) — Web & Game Developer, Jhapa, Nepal';
     document.title = headTitle;
     const origin = window.location.origin;
     const basePath = window.location.pathname.replace(/\/$/, '');
@@ -533,7 +533,7 @@ export default function App() {
       syncProjectJsonLd(null);
     } else {
       syncHead({
-        description: 'Aayush Neupane builds websites and games from Jhapa, Nepal. React, TypeScript, Supabase, Unity. Open for freelance web projects.',
+        description: 'Official portfolio of Aayush Neupane (Aayush NP), a web and game developer from Jhapa, Nepal. React, TypeScript, Unity. Open for freelance.',
         url: `${origin}${basePath}`,
         image: abs('/assets/images/profile/logo.jpg'),
         type: 'website',

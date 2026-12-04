@@ -1,4 +1,4 @@
-import { ArrowUp, Codepen, Facebook, Github, Instagram, Linkedin, Youtube } from 'lucide-react';
+import { ArrowUp, Facebook, Github, Instagram, Linkedin } from 'lucide-react';
 import { scrollToTarget, scrollToTop } from '../../utils/scroll.js';
 import LogoMark from '../Logo/LogoMark.jsx';
 
@@ -16,11 +16,9 @@ const SITEMAP = [
 
 const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/aayush-neupane', Icon: Github, brand: 'social-github' },
-  { label: 'YouTube', href: 'https://www.youtube.com/c/AayushNeupane', Icon: Youtube, brand: 'social-youtube' },
-  { label: 'CodePen', href: 'https://codepen.io/aayush-neupane', Icon: Codepen, brand: 'social-codepen' },
   { label: 'Instagram', href: 'https://www.instagram.com/aayushh.np', Icon: Instagram, brand: 'social-instagram' },
   { label: 'Facebook', href: 'https://www.facebook.com/khatra.manxey.071129', Icon: Facebook, brand: 'social-facebook' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aayush-neupane-38a9b7240/', Icon: Linkedin, brand: 'social-linkedin' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aayushnp/', Icon: Linkedin, brand: 'social-linkedin' },
 ];
 
 export default function Footer() {
@@ -51,7 +49,7 @@ export default function Footer() {
                 <a
                   href={href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer me"
                   aria-label={`Aayush Neupane on ${label}`}
                   className={`social-btn ${brand} grid h-10 w-10 place-items-center rounded-full border border-border bg-elevated text-muted transition-colors duration-200`}
                 >
@@ -101,8 +99,8 @@ export default function Footer() {
               className="text-text underline-offset-4 hover:underline"
             >
               Aayush Neupane
-            </a>
-            . All rights reserved.
+            </a>{' '}
+            <span className="whitespace-nowrap">(Aayush NP · aayushnp)</span>. All rights reserved.
           </p>
           <button
             type="button"

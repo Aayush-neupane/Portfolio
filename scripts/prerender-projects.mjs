@@ -89,7 +89,12 @@ ${cardDims}<meta name="twitter:card" content="summary_large_image" />
 <script>try{var m=location.pathname.match(/\\/project\\/([^/]+)\\/?$/);var pid=m?decodeURIComponent(m[1]):"${esc(id)}";var base=location.pathname.replace(/\\/project\\/[^/]+\\/?$/,"")||"/";base=base.replace(/\\/$/,"");location.replace(base+"/#/project/"+pid);}catch(e){}</script>
 </head>
 <body>
-<p>Opening the project&hellip; <a href="${esc(pretty)}">${esc(p.title || 'Project')}</a></p>
+<main style="max-width:48rem;margin:0 auto;padding:2rem 1.5rem;font-family:system-ui,sans-serif;line-height:1.6">
+<h1>${esc(p.title || 'Project')}</h1>
+<p>${esc(desc)}</p>
+<p>By <a href="${SITE}/">Aayush Neupane (Aayush NP)</a>.</p>
+<p><a href="${esc(pretty)}">Open the case study</a></p>
+</main>
 </body>
 </html>
 `;
@@ -159,7 +164,12 @@ ${cardDims}<meta name="twitter:card" content="summary_large_image" />
 <script>try{var m=location.pathname.match(/\\/gallery\\/([^/]+)\\/?$/);var pid=m?decodeURIComponent(m[1]):"${esc(id)}";var base=location.pathname.replace(/\\/gallery\\/[^/]+\\/?$/,"")||"/";base=base.replace(/\\/$/,"");location.replace(base+"/#/gallery/"+pid);}catch(e){}</script>
 </head>
 <body>
-<p>Opening the photo&hellip; <a href="${esc(pretty)}">${esc(f.title || 'Photo')}</a></p>
+<main style="max-width:48rem;margin:0 auto;padding:2rem 1.5rem;font-family:system-ui,sans-serif;line-height:1.6">
+<h1>${esc(f.title || 'Photo')}</h1>
+<p>${esc(desc)}</p>
+<p>Photograph by <a href="${SITE}/">Aayush Neupane</a>.</p>
+<p><a href="${esc(pretty)}">Open the photo</a></p>
+</main>
 </body>
 </html>
 `;
@@ -221,7 +231,16 @@ ${cardDims}<meta name="twitter:card" content="summary_large_image" />
 <script>try{var m=location.pathname.match(/\\/writing\\/([^/]+)\\/?$/);var pid=m?decodeURIComponent(m[1]):"${esc(poem.slug)}";var base=location.pathname.replace(/\\/writing\\/[^/]+\\/?$/,"")||"/";base=base.replace(/\\/$/,"");location.replace(base+"/#/writing/"+pid);}catch(e){}</script>
 </head>
 <body>
-<p>Opening the poem&hellip; <a href="${esc(pretty)}">${esc(poem.translit || poem.title)}</a></p>
+<main style="max-width:48rem;margin:0 auto;padding:2rem 1.5rem;font-family:system-ui,sans-serif;line-height:1.7">
+<h1>${esc(poem.translit || poem.title)}</h1>
+<p>${esc(desc)}</p>
+<p><em>${esc(poem.title)}</em>${poem.date ? ` · ${esc(poem.date)}` : ''}</p>
+${(poem.stanzas || [])
+  .map((stanza) => `<p>${stanza.map((lineText) => esc(lineText)).join('<br />')}</p>`)
+  .join('\n')}
+<p>By <a href="${SITE}/">Aayush Neupane</a>.</p>
+<p><a href="${esc(pretty)}">Open the poem</a></p>
+</main>
 </body>
 </html>
 `;
@@ -286,6 +305,7 @@ ${cardDims}<meta name="twitter:card" content="summary_large_image" />
     '> Aayush Neupane is a web and game developer based in Jhapa, Nepal. He builds',
     '> websites with React, TypeScript and Supabase, games in Unity, and embedded',
     '> electronics with ESP32. Open for freelance web projects.',
+    '> Also known as Aayush NP, AayushNP or aayushnp; his site is https://aayushnp.com/.',
     '',
     '## Projects',
     ...items.map((p) => {
@@ -306,11 +326,42 @@ ${cardDims}<meta name="twitter:card" content="summary_large_image" />
     '## Links',
     `- Portfolio: ${SITE}/`,
     '- GitHub: https://github.com/aayush-neupane',
-    '- LinkedIn: https://www.linkedin.com/in/aayush-neupane-38a9b7240/',
+    '- LinkedIn: https://www.linkedin.com/in/aayushnp/',
     '- Instagram: https://www.instagram.com/aayushh.np',
     '',
   ].join('\n');
   writeFileSync(join(root, 'dist', 'llms.txt'), llms);
+
+  // Homepage fallback: AI crawlers (GPTBot, ClaudeBot, PerplexityBot) don't run
+  // JS, so an empty SPA shell tells them nothing. Put the same identity facts
+  // in #root; React replaces them on mount, no-JS visitors keep them.
+  const homePath = join(root, 'dist', 'index.html');
+  if (existsSync(homePath)) {
+    const html = readFileSync(homePath, 'utf8');
+    const fallback = `<div id="root"><main style="max-width:48rem;margin:0 auto;padding:2rem 1.5rem;font-family:system-ui,sans-serif;line-height:1.6">
+<h1>Aayush Neupane (Aayush NP)</h1>
+<p><strong>Aayush Neupane</strong> — also known as <strong>Aayush NP</strong> or <strong>aayushnp</strong> — is a web and game developer based in Jhapa, Nepal. He builds websites with React, TypeScript and Supabase, games in Unity, and embedded electronics with ESP32. Open for freelance web projects.</p>
+<h2>About Aayush NP</h2>
+<p>Aayush NP is the online name of Aayush Neupane, a developer from Jhapa, Nepal. His work spans fast marketing sites, full-stack web apps, Unity games and ESP32 hardware projects. He has shipped 27+ projects, from a zero-code website builder and a local services marketplace to a Canadian detailing booking site, a virtual classroom, a 3D Rubik's Cube studio and a bilingual typing game.</p>
+<h2>Selected work</h2>
+<ul>
+${items
+  .slice(0, 8)
+  .map(
+    (p) =>
+      `<li><a href="${SITE}/project/${encodeURIComponent(String(p.id))}">${esc(p.title)}</a> — ${esc(oneLine(p.description, 140))}</li>`
+  )
+  .join('\n')}
+</ul>
+<p><a href="${SITE}/#/projects">All projects</a> · <a href="${SITE}/#/gallery">Photography</a> · <a href="${SITE}/#/writing">Writing</a> · <a href="${SITE}/#about">About</a></p>
+<h2>Elsewhere</h2>
+<p><a href="${SITE}/">aayushnp.com</a> · <a href="https://github.com/Aayush-neupane" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/aayushnp/" rel="me">LinkedIn</a> · <a href="https://www.instagram.com/aayushh.np" rel="me">Instagram</a> · <a href="https://www.facebook.com/khatra.manxey.071129" rel="me">Facebook</a> · <a href="mailto:theghostoftheuchiha38@gmail.com">Email</a></p>
+<p>Open for freelance web and game projects — replies within ~24 hours.</p>
+</main></div>`;
+    if (html.includes('<div id="root"></div>')) {
+      writeFileSync(homePath, html.replace('<div id="root"></div>', fallback));
+    }
+  }
 
   console.log(`prerendered ${n} project pages + ${g} gallery stubs + ${w} poem stubs + sitemap + llms.txt -> dist/`);
 } catch (err) {

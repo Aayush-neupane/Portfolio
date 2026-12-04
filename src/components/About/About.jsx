@@ -17,8 +17,8 @@ function details(sinceYear) {
 }
 
 const SOCIALS_BASE = [
-  { key: 'ig', cls: 'social-ig', label: 'Instagram', href: 'https://www.instagram.com/aayushh.np', Icon: Instagram },
-  { key: 'fb', cls: 'social-fb', label: 'Facebook', href: 'https://www.facebook.com/khatra.manxey.071129', Icon: Facebook },
+  { key: 'ig', cls: 'social-ig', label: 'Instagram', href: 'https://www.instagram.com/aayushh.np', Icon: Instagram, me: true },
+  { key: 'fb', cls: 'social-fb', label: 'Facebook', href: 'https://www.facebook.com/khatra.manxey.071129', Icon: Facebook, me: true },
 ];
 
 const SHOW_TESTIMONIALS = true;
@@ -130,12 +130,12 @@ export default function About({ profile, whatsapp, sinceYear }) {
                 const socials = waNumber
                   ? [...SOCIALS_BASE, { key: 'wa', cls: 'social-wa', label: 'WhatsApp', href: `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`, Icon: MessageCircle }]
                   : SOCIALS_BASE;
-                return socials.map(({ key, cls, label, href, Icon }) => (
+                return socials.map(({ key, cls, label, href, Icon, me }) => (
                 <li key={key}>
                   <a
                     href={href}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel={`noopener noreferrer${me ? ' me' : ''}`}
                     aria-label={`${label} profile`}
                     className={`social-link ${cls} inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-text`}
                   >
@@ -151,10 +151,11 @@ export default function About({ profile, whatsapp, sinceYear }) {
 
         <div>
           <p data-reveal className="text-base leading-[1.6] text-muted md:text-lg">
-            I&apos;m Aayush, a web developer from Jhapa, Nepal. Since 2022
-            I&apos;ve been turning ideas into sites people actually use, a
-            booking site for a Canadian detailing business, a virtual classroom
-            platform, and a hardware control deck for a real RC build.
+            I&apos;m Aayush Neupane — also known as Aayush NP — a web developer
+            from Jhapa, Nepal. Since 2022 I&apos;ve been turning ideas into
+            sites people actually use, a booking site for a Canadian detailing
+            business, a virtual classroom platform, and a hardware control deck
+            for a real RC build.
           </p>
           <p data-reveal className="mt-5 text-base leading-[1.6] text-muted md:text-lg">
             My bar is the unglamorous stuff: spacing, timing, error states, the

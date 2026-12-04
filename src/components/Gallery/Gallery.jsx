@@ -108,10 +108,6 @@ export function PhotoFrame({ photo, index, onOpen, className, imgClass, dimmed, 
           </span>
           <div className="min-w-0">
             <p className={`truncate font-display leading-snug text-text transition-colors duration-200 group-hover:text-accent ${large ? 'text-3xl md:text-4xl' : compact ? 'text-base' : 'text-2xl'}`}>{photo.title}</p>
-            <p className={`mt-1 truncate font-mono uppercase tracking-[0.1em] text-muted ${compact ? 'text-[0.6rem]' : 'text-[0.7rem]'}`}>
-              {photo.location}
-              {photo.meta ? ` · ${photo.meta}` : ''}
-            </p>
           </div>
         </div>
         {photo.story && !hideStory && !compact && (
@@ -245,10 +241,6 @@ export function Lightbox({ photo, onClose, onPrev, onNext, pos, total, onInquire
         onClick={(e) => e.stopPropagation()}
       >
         <p className="font-display text-xl text-white md:text-2xl">{photo.title}</p>
-        <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-white/60">
-          {photo.location}
-          {photo.meta ? ` · ${photo.meta}` : ''}
-        </p>
         {photo.story && (
           <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-white/75">
             {photo.story}

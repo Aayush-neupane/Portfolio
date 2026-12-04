@@ -204,10 +204,6 @@ function BentoCell({ photo, index, onOpen, className, style }) {
       <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/75 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
         <span className="min-w-0">
           <span className="block truncate font-display text-sm text-white">{photo.title}</span>
-          <span className="mt-0.5 block truncate font-mono text-[0.55rem] uppercase tracking-[0.12em] text-white/70">
-            {photo.location}
-            {photo.meta ? ` · ${photo.meta}` : ''}
-          </span>
         </span>
         <span className="shrink-0 font-display text-sm leading-none text-accent">
           {String(index + 1).padStart(2, '0')}

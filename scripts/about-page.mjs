@@ -397,7 +397,7 @@ export function renderAbout({ site, today }) {
 
   .top { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); }
   .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
-  .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--font-syne); font-weight: 700; font-size: .95rem; letter-spacing: -.02em; white-space: nowrap; }
+  .brand { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-family: var(--font-syne); font-weight: 800; font-size: .95rem; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
   .brand-mark {
     display: block; flex: none; width: 26px; height: 26px; background: var(--text);
     -webkit-mask: url('../assets/images/profile/logo.svg') center / contain no-repeat;
@@ -405,7 +405,7 @@ export function renderAbout({ site, today }) {
     transition: background .2s;
   }
   .brand:hover .brand-mark { background: var(--accent); }
-  .brand-alias { font-family: var(--font-mono); font-size: .55rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); font-weight: 400; }
+  .brand-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
   .top nav { display: flex; align-items: center; gap: 22px; font-size: .8rem; }
   .top nav a { color: var(--muted); text-decoration: none; transition: color .2s; }
   .top nav a:hover, .top nav a[aria-current="page"] { color: var(--accent); }
@@ -423,7 +423,6 @@ export function renderAbout({ site, today }) {
     background-size: 44px 44px;
     mask-image: radial-gradient(circle at 60% 0%, #000 0, transparent 72%);
   }
-  .hero::after { content: ''; position: absolute; top: -180px; right: -120px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 65%); pointer-events: none; }
   .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 64px; align-items: center; padding: 76px 0 66px; }
   .kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
   .kicker::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
@@ -589,7 +588,6 @@ export function renderAbout({ site, today }) {
     .top nav::-webkit-scrollbar { display: none; }
     .theme-btn { margin-left: auto; }
     .brand { font-size: .86rem; }
-    .brand-alias { display: none; }
     .hero-inner { gap: 32px; }
     h1 { font-size: clamp(2.75rem, 11.5vw, 4.4rem); }
     .section { padding: 64px 0; scroll-margin-top: 128px; }
@@ -620,7 +618,7 @@ export function renderAbout({ site, today }) {
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="${site}/"><span class="brand-mark" aria-hidden="true"></span>Aayush Neupane <span class="brand-alias">(Aayush NP)</span></a>
+    <a class="brand" href="${site}/" aria-label="Aayush Neupane, home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-dot" aria-hidden="true"></span>Neupane</a>
     <nav aria-label="Primary">
       <a href="${site}/">Home</a>
       <a href="#about" aria-current="page">About</a>

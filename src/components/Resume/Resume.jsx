@@ -7,7 +7,7 @@ import { startYear } from '../../utils/stats.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FALLBACK = { summary: '', experience: [], education: [], certifications: [], resumeFile: {} };
+const FALLBACK = { summary: '', experience: [], skills: [], projects: [], education: [], certifications: [], resumeFile: {} };
 
 export default function Resume({ data }) {
   const rootRef = useRef(null);
@@ -111,9 +111,16 @@ export default function Resume({ data }) {
                   aria-hidden="true"
                   className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-bg bg-muted transition-colors duration-200 group-hover:bg-accent"
                 />
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-accent">
-                  {job.startDate} - {job.endDate}
-                </p>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-accent">
+                  <span>
+                    {job.startDate} - {job.endDate}
+                  </span>
+                  {job.endDate === 'Present' && (
+                    <span className="rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 text-[0.55rem] tracking-[0.1em]">
+                      Current
+                    </span>
+                  )}
+                </div>
                 <h4 className="mt-2 font-display text-2xl leading-snug text-text">
                   {job.title}
                 </h4>
@@ -152,6 +159,67 @@ export default function Resume({ data }) {
             ))}
           </ol>
 
+          {(d.projects || []).length > 0 && (
+            <>
+              <h3
+                data-reveal
+                className="mt-12 font-mono text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted"
+              >
+                Selected Work
+              </h3>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {d.projects.map((project) => (
+                  <a
+                    key={project.title}
+                    data-reveal
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col rounded-xl border border-border bg-elevated p-5 transition duration-200 hover:-translate-y-0.5 hover:border-accent/50"
+                  >
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="font-display text-lg leading-snug text-text transition-colors group-hover:text-accent">
+                        {project.title}
+                      </span>
+                      <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-accent" aria-hidden="true" />
+                    </span>
+                    <span className="mt-2 text-sm leading-relaxed text-muted">
+                      {project.description}
+                    </span>
+                    {project.tech && project.tech.length > 0 && (
+                      <span className="mt-3 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-accent">
+                        {project.tech.join(' · ')}
+                      </span>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+
+          {(d.skills || []).length > 0 && (
+            <>
+              <h3
+                data-reveal
+                className="mt-12 font-mono text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted"
+              >
+                Toolkit
+              </h3>
+              <dl className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                {d.skills.map((group) => (
+                  <div key={group.label} data-reveal>
+                    <dt className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-accent">
+                      {group.label}
+                    </dt>
+                    <dd className="mt-1.5 text-sm leading-relaxed text-muted">
+                      {group.items.join(' · ')}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+
           <h3
             data-reveal
             className="mt-12 font-mono text-[0.7rem] font-medium uppercase tracking-[0.18em] text-muted"
@@ -186,15 +254,15 @@ export default function Resume({ data }) {
               >
                 Awards & Certifications
               </h3>
-              <ul data-reveal className="mt-5 flex flex-wrap gap-2">
+              <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                 {d.certifications.map((c, i) => (
                   <li
                     key={i}
-                    title={c.issuer ? `${c.issuer}${c.year ? ` · ${c.year}` : ''}` : undefined}
-                    className="rounded-lg border border-border bg-subtle px-3.5 py-1.5 text-sm text-text transition duration-200 hover:-translate-y-0.5 hover:border-linestrong hover:text-accent"
+                    data-reveal
+                    className="rounded-lg border border-border bg-subtle p-3.5 transition duration-200 hover:border-linestrong"
                   >
-                    {c.name}
-                    {c.year ? ` · ${c.year}` : ''}
+                    <p className="text-sm text-text">{c.name}{c.year ? ` · ${c.year}` : ''}</p>
+                    {c.issuer && <p className="mt-0.5 text-xs text-muted">{c.issuer}</p>}
                   </li>
                 ))}
               </ul>

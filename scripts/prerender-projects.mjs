@@ -271,6 +271,36 @@ ${(poem.stanzas || [])
     { title: 'Signature', desc: 'Draw and export a transparent signature PNG', id: '114' },
   ];
   const year = today.slice(0, 4);
+  const aboutFaqs = [
+    {
+      q: 'Who is Aayush NP?',
+      a: 'Aayush NP is the online name of Aayush Neupane, a web and game developer from Jhapa, Nepal. He builds websites with React and TypeScript, games in Unity, and hardware projects with ESP32.',
+    },
+    {
+      q: 'What does Aayush Neupane do?',
+      a: 'He designs and builds fast, usable websites and web apps, Unity games, and ESP32 hardware projects. He works with React, TypeScript, Supabase and Tailwind CSS, and is open for freelance work.',
+    },
+    {
+      q: 'Is Aayush NP available for freelance?',
+      a: 'Yes. He is open for freelance web and game projects and usually replies within about 24 hours.',
+    },
+    {
+      q: 'Where is Aayush Neupane based?',
+      a: 'Jhapa, Nepal (UTC+05:45). He works with clients remotely.',
+    },
+    {
+      q: 'What has Aayush Neupane built?',
+      a: "Selected work includes Pana (a zero-code website builder), Sajilo Damak (a local services marketplace), Crystal Cabin Detailing (a booking site), Excurion (a virtual classroom), AURORA Cube (a 3D Rubik's Cube studio) and Signature (a signature generator).",
+    },
+    {
+      q: 'How do I contact Aayush Neupane?',
+      a: 'Email theghostoftheuchiha38@gmail.com or message him on WhatsApp at +977 9862862023. You can also use the contact form at aayushnp.com/#contact.',
+    },
+    {
+      q: 'What is aayushnp.com?',
+      a: 'It is the official portfolio of Aayush Neupane (Aayush NP), a web and game developer from Jhapa, Nepal.',
+    },
+  ];
   const aboutJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -307,6 +337,7 @@ ${(poem.stanzas || [])
           'Aayush Neupane, known online as Aayush NP (aayushnp), is a web and game developer from Jhapa, Nepal. He builds websites with React and TypeScript, games with Unity, and hardware projects with ESP32.',
         image: `${SITE}/assets/images/profile/me.JPG`,
         url: `${SITE}/`,
+        mainEntityOfPage: { '@id': `${SITE}/about/#page` },
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Jhapa',
@@ -335,6 +366,32 @@ ${(poem.stanzas || [])
           'Framer Motion',
           'Tailwind CSS',
         ],
+        award: [
+          '2nd place, Webathon, Madan Bhandari Memorial College, 2026',
+          'Web development hackathon, Madan Bhandari Memorial College, 2025',
+          'Hackathon participant, White House College, Birtamode, 2026',
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE}/about/#faq`,
+        isPartOf: { '@id': `${SITE}/about/#page` },
+        mainEntity: aboutFaqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${SITE}/about/#work`,
+        name: 'Selected work by Aayush Neupane',
+        itemListElement: aboutWork.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.title,
+          url: `${SITE}/project/${p.id}`,
+        })),
       },
     ],
   };
@@ -343,7 +400,7 @@ ${(poem.stanzas || [])
 <head>
 <meta charset="utf-8" />
 <title>About Aayush Neupane (Aayush NP) — Web &amp; Game Developer, Jhapa, Nepal</title>
-<meta name="description" content="Aayush Neupane (Aayush NP) is a web and game developer from Jhapa, Nepal. React, TypeScript, Supabase, Unity and ESP32. See selected work and get in touch." />
+<meta name="description" content="Aayush Neupane (Aayush NP) is a web and game developer from Jhapa, Nepal. React, TypeScript, Supabase, Unity and ESP32. Services, selected work and FAQ." />
 <link rel="canonical" href="${SITE}/about/" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="author" content="Aayush Neupane" />
@@ -383,7 +440,7 @@ ${(poem.stanzas || [])
       --dim: #938b7d; --line: #d9c8a6; --accent: #b54a2c; --glow: rgba(181, 74, 44, .1);
     }
   }
-  html { color-scheme: dark light; }
+  html { color-scheme: dark light; scroll-behavior: smooth; }
   body {
     margin: 0; color: var(--text); background: radial-gradient(900px 420px at 85% -5%, var(--glow), transparent 60%), var(--bg);
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -461,6 +518,53 @@ ${(poem.stanzas || [])
     margin: 0 0 18px; font-family: Georgia, "Times New Roman", serif; font-weight: 400;
     font-size: clamp(1.65rem, 3vw, 2.2rem); letter-spacing: -.01em;
   }
+  .kicker {
+    margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+  }
+  .clients {
+    display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 24px 0 0; padding-top: 16px;
+    border-top: 1px solid var(--line); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim);
+  }
+  .clients strong { color: var(--muted); font-weight: 500; }
+  .services { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .service { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .service h3 { margin: 0 0 6px; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 1.2rem; }
+  .service p { margin: 0; color: var(--muted); font-size: .86rem; }
+  .recognition { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .recognition li { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .recognition .n { flex: none; padding-top: 3px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .62rem; letter-spacing: .1em; color: var(--accent); }
+  .recognition p { margin: 0; font-size: .92rem; }
+  .recognition span { color: var(--muted); }
+  .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .quote { margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .quote:last-child { grid-column: 1 / -1; }
+  .quote blockquote { margin: 0; font-size: .92rem; line-height: 1.6; color: var(--text); }
+  .quote figcaption { margin-top: 14px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  .quote figcaption strong { color: var(--accent); font-weight: 500; }
+  .now-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .now-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .now-card .k { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  .now-card h3 { margin: 6px 0 4px; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 1.15rem; }
+  .now-card p { margin: 0; color: var(--muted); font-size: .84rem; }
+  .faq { border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; cursor: pointer;
+    font-weight: 600; font-size: .96rem; list-style: none;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; color: var(--accent); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .faq details[open] summary::after { content: '−'; }
+  .faq details p { margin: 0 0 16px; max-width: 760px; color: var(--muted); }
+  .cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    margin-top: 56px; padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel);
+  }
+  .cta h2 { margin: 0 0 6px; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .cta p { margin: 0; color: var(--muted); }
+  .cta .actions { margin: 0; }
   .prose { max-width: 740px; color: var(--muted); }
   .prose p { margin: 0 0 14px; }
   .prose strong { color: var(--text); font-weight: 600; }
@@ -501,11 +605,12 @@ ${(poem.stanzas || [])
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
     .portrait { max-width: 320px; }
-    .work { grid-template-columns: 1fr; }
+    .work, .services, .quotes, .now-grid { grid-template-columns: 1fr; }
+    .quote:last-child { grid-column: auto; }
     .top { flex-direction: column; align-items: flex-start; }
     .footer { flex-direction: column; }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -515,8 +620,9 @@ ${(poem.stanzas || [])
     <a class="brand" href="${SITE}/"><span class="dot"></span>Aayush Neupane <span class="alias">(Aayush NP)</span></a>
     <nav aria-label="Primary">
       <a href="${SITE}/">Home</a>
-      <a href="${SITE}/#projects">Projects</a>
-      <a href="${SITE}/#contact">Contact</a>
+      <a href="#work">Work</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
   <main id="main">
@@ -526,7 +632,7 @@ ${(poem.stanzas || [])
         <figcaption>Jhapa, Nepal · 27.03°N / 87.87°E</figcaption>
       </figure>
       <div>
-        <p class="eyebrow">About / 01</p>
+        <p class="eyebrow">Profile / 01</p>
         <h1>Aayush Neupane <span class="alias">Aayush NP</span></h1>
         <p class="lead">Web &amp; game developer from Jhapa, Nepal. I build fast, usable websites with React and TypeScript, games in Unity, and the occasional ESP32 hardware project.</p>
         <ul class="facts">
@@ -537,13 +643,15 @@ ${(poem.stanzas || [])
           <li><span>Status</span><strong>Open for freelance</strong></li>
         </ul>
         <div class="actions">
-          <a class="button" href="${SITE}/#projects">See selected work →</a>
-          <a class="button ghost" href="${SITE}/#contact">Get in touch →</a>
+          <a class="button" href="#work">See selected work →</a>
+          <a class="button ghost" href="#contact">Get in touch →</a>
         </div>
+        <p class="clients"><strong>Selected clients</strong> Pana / DMK Group · Crystal Cabin · Cup &amp; Guff · Excurion</p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="about">
+      <p class="kicker">02 / About</p>
       <h2>About</h2>
       <div class="prose">
         <p>I&apos;m <strong>Aayush Neupane</strong> — also known as <strong>Aayush NP</strong> — a web developer from Jhapa, Nepal. Since 2022 I&apos;ve been turning ideas into sites people actually use: a booking site for a Canadian detailing business, a virtual classroom platform, and a hardware control deck for a real RC build.</p>
@@ -553,7 +661,31 @@ ${(poem.stanzas || [])
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="services">
+      <p class="kicker">03 / Services</p>
+      <h2>What I can build</h2>
+      <div class="services">
+        <div class="service">
+          <h3>Websites &amp; landing pages</h3>
+          <p>Fast, responsive marketing sites, portfolios and client sites that are easy to update.</p>
+        </div>
+        <div class="service">
+          <h3>Web apps &amp; dashboards</h3>
+          <p>React and TypeScript apps with real data, auth, admin flows and clean empty/error states.</p>
+        </div>
+        <div class="service">
+          <h3>Games &amp; interactive 3D</h3>
+          <p>Unity games and Three.js experiences, from the first prototype to the final polish pass.</p>
+        </div>
+        <div class="service">
+          <h3>Hardware &amp; IoT</h3>
+          <p>ESP32 control panels and connected devices that talk to the web without drama.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <p class="kicker">04 / Selected work</p>
       <h2>Selected work</h2>
       <div class="work">
         ${aboutWork
@@ -566,7 +698,72 @@ ${(poem.stanzas || [])
       <p class="more"><a href="${SITE}/#projects">All projects →</a></p>
     </section>
 
-    <section class="section">
+    <section class="section" id="recognition">
+      <p class="kicker">05 / Recognition</p>
+      <h2>A few nods</h2>
+      <ul class="recognition">
+        <li><span class="n">01</span><p>2nd place, Webathon, <span>Madan Bhandari Memorial College, 2026</span></p></li>
+        <li><span class="n">02</span><p>Web development hackathon, <span>Madan Bhandari Memorial College, 2025</span></p></li>
+        <li><span class="n">03</span><p>Hackathon participant, <span>White House College, Birtamode, 2026</span></p></li>
+      </ul>
+    </section>
+
+    <section class="section" id="testimonials">
+      <p class="kicker">06 / Kind words</p>
+      <h2>What clients say</h2>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote>“At DMK Group, we value his dedication, technical contribution, and ability to transform ideas into functional, user-focused digital solutions.”</blockquote>
+          <figcaption><strong>Pana / DMK Group</strong> · Website builder, Damak</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“Aayush Neupane built a website for our crystal cabin that presents the property clearly and works flawlessly. Professional, reliable, and a pleasure to work with. Highly recommended.”</blockquote>
+          <figcaption><strong>Crystal Cabin Detailing</strong> · Detailing studio, Canada</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“Aayush Neupane did an excellent job building a website for our Cup &amp; Guff. The website looks amazing, showcases our property beautifully, and works perfectly. He was professional, responsive, and reliable throughout the entire process. Highly recommended for anyone looking for quality web development services.”</blockquote>
+          <figcaption><strong>Cup &amp; Guff</strong> · Kitchen &amp; night delivery, Damak</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="now">
+      <p class="kicker">07 / Now</p>
+      <h2>What I&apos;m doing now</h2>
+      <div class="now-grid">
+        <div class="now-card">
+          <p class="k">Shipping</p>
+          <h3>Sajilo Damak</h3>
+          <p>A services marketplace for Damak, Jhapa — verified pros, direct booking and ward-level coverage.</p>
+        </div>
+        <div class="now-card">
+          <p class="k">Learning</p>
+          <h3>Offensive security</h3>
+          <p>Labs, notes and fundamentals — the other side of building things on the web.</p>
+        </div>
+        <div class="now-card">
+          <p class="k">Off the clock</p>
+          <h3>Photography</h3>
+          <p>Streets, skies and gardens around Jhapa, one frame at a time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <p class="kicker">08 / FAQ</p>
+      <h2>Questions, answered</h2>
+      <div class="faq">
+        ${aboutFaqs
+          .map(
+            (f) =>
+              `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`
+          )
+          .join('\n        ')}
+      </div>
+    </section>
+
+    <section class="section" id="elsewhere">
+      <p class="kicker">09 / Elsewhere</p>
       <h2>Elsewhere</h2>
       <ul class="social">
         <li><a href="https://github.com/Aayush-neupane" target="_blank" rel="me noopener">GitHub</a></li>
@@ -577,10 +774,22 @@ ${(poem.stanzas || [])
         <li><a href="mailto:theghostoftheuchiha38@gmail.com">Email</a></li>
       </ul>
     </section>
+
+    <section class="cta" id="contact">
+      <div>
+        <p class="kicker">10 / Contact</p>
+        <h2>Have a project in mind?</h2>
+        <p>Open for freelance web and game work. Replies within ~24 hours.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="mailto:theghostoftheuchiha38@gmail.com">Email Aayush →</a>
+        <a class="button ghost" href="https://wa.me/9779862862023?text=Hi%20Aayush%2C%20I%20found%20your%20about%20page%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp →</a>
+      </div>
+    </section>
   </main>
   <footer class="footer">
     <p>© ${year} Aayush Neupane (Aayush NP · aayushnp). All rights reserved.</p>
-    <p><a href="${SITE}/">aayushnp.com</a> · <a href="${SITE}/#contact">Open for freelance</a></p>
+    <p><a href="${SITE}/">aayushnp.com</a> · <a href="#contact">Open for freelance</a></p>
   </footer>
 </div>
 </body>

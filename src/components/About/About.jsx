@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Facebook, Instagram, MessageCircle } from 'lucide-react';
+import { ArrowRight, Facebook, Instagram, MessageCircle } from 'lucide-react';
 import { withBase } from '../../utils/paths.js';
 import SmartImage from '../Loader/SmartImage.jsx';
 
@@ -170,9 +170,10 @@ export default function About({ profile, whatsapp, sinceYear }) {
           <a
             data-reveal
             href={withBase('/about/')}
-            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-text"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-accent/60 px-5 py-2.5 text-sm font-semibold text-accent transition-colors duration-200 hover:bg-accent hover:text-accent-contrast"
           >
-            Read the full about page <span aria-hidden="true">→</span>
+            Read more about me
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
 
           <dl data-reveal className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2">

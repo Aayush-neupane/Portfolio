@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Eraser, RotateCcw } from 'lucide-react';
 
 const TYPE_TEXT = 'great work is just tiny deliberate keystrokes';
-const TYPE_HREF = 'https://auroratype.netlify.app/';
-const SIGN_HREF = 'https://signature38.netlify.app/';
+const TYPE_HREF = 'https://type-test.aayushnp.com';
+const SIGN_HREF = 'https://signature.aayushnp.com';
 
 function useElapsed(running, finishedAt, startedAt) {
   const [, force] = useState(0);

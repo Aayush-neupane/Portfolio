@@ -11,7 +11,6 @@ const LINKS = [
   { label: 'Photography', sub: 'Streets, skies, gardens', href: '#/gallery', internal: true },
   { label: 'Selected work', sub: 'Featured projects', href: '#projects', internal: true },
   { label: 'GitHub', sub: '@aayush-neupane', href: 'https://github.com/aayush-neupane', internal: false },
-  { label: 'YouTube', sub: '@AayushNeupane', href: 'https://www.youtube.com/c/AayushNeupane', internal: false },
   { label: 'Contact', sub: 'Project inquiries', href: '#contact', internal: true },
   { label: 'Full portfolio', sub: 'Start from the top', href: '#home', internal: true },
 ];

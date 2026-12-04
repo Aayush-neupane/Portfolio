@@ -2,7 +2,7 @@ import { withBase } from '../../utils/paths.js';
 
 // Commercial projects shown as the home-page client strip. `logo` and
 // `logoLight` come from projects.json; the live URL is used when there is one.
-const CLIENT_IDS = new Set(['1', '3', '11', '12', '13']);
+const CLIENT_IDS = new Set(['1', '3', '11', '13']);
 
 export default function ClientStrip({ projects = [], onOpen }) {
   const clients = projects.filter((p) => CLIENT_IDS.has(String(p.id)));
@@ -24,17 +24,17 @@ export default function ClientStrip({ projects = [], onOpen }) {
               title={client.title}
               {...(external
                 ? {
-                    target: '_blank',
-                    rel: 'noopener noreferrer',
-                    'aria-label': `${client.title} (opens in a new tab)`,
-                  }
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                  'aria-label': `${client.title} (opens in a new tab)`,
+                }
                 : {
-                    'aria-label': client.title,
-                    onClick: (e) => {
-                      e.preventDefault();
-                      onOpen?.(client.id);
-                    },
-                  })}
+                  'aria-label': client.title,
+                  onClick: (e) => {
+                    e.preventDefault();
+                    onOpen?.(client.id);
+                  },
+                })}
               className="inline-flex items-center opacity-90 transition-opacity duration-200 hover:opacity-100"
             >
               {client.logo &&

@@ -13,7 +13,7 @@
         "Neon",
         "Tailwind CSS"
       ],
-      "liveUrl": "https://pana-dmk.netlify.app/",
+      "liveUrl": "https://pana.it.com./",
       "githubUrl": "",
       "status": "in-progress",
       "category": "web apps",
@@ -118,7 +118,7 @@
         "ESP32",
         "WebSocket"
       ],
-      "liveUrl": "https://aurora-hmi.netlify.app/",
+      "liveUrl": "https://carpanel.aayushnp.com",
       "githubUrl": "https://github.com/Aayush-neupane/AuroraCarDeck",
       "status": "completed",
       "category": "tools",
@@ -191,7 +191,7 @@
         "TypeScript",
         "Zustand"
       ],
-      "liveUrl": "https://auroracube.netlify.app",
+      "liveUrl": "https://cube-sim.aayushnp.com",
       "githubUrl": "https://github.com/Aayush-neupane/cube",
       "status": "in-progress",
       "category": "games",
@@ -212,7 +212,7 @@
         "Vite",
         "CSS"
       ],
-      "liveUrl": "https://pixel-pic.netlify.app/",
+      "liveUrl": "https://photography.aayushnp.com",
       "githubUrl": "https://github.com/Aayush-neupane/photo-portfolio",
       "status": "completed",
       "category": "landing pages",
@@ -221,45 +221,6 @@
         "Journal plus enquiry flow in a warm editorial layout",
         "Lightbox, overlays and shutter sounds tuned like a camera"
       ]
-    },
-    {
-      "id": 12,
-      "title": "Cafe69",
-      "description": "Complete online presence for Cafe69 in Mishal Bazaar, Damak: premium cafe site with live ordering, QR table menus, branch administration, a rider app and PWA support. Next.js, Prisma, PostgreSQL.",
-      "image": "",
-      "techStack": [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "Prisma",
-        "PostgreSQL"
-      ],
-      "liveUrl": "https://cafe69-damak.netlify.app/",
-      "githubUrl": "",
-      "status": "in-progress",
-      "category": "web apps",
-      "highlights": [
-        "Live ordering with QR table menus and order tracking",
-        "Branch and owner consoles plus a rider app for cash-on-delivery",
-        "One Next.js app, with a Capacitor shell for iOS and Android"
-      ],
-      "stats": [
-        {
-          "label": "Order surfaces",
-          "value": "4"
-        },
-        {
-          "label": "Consoles",
-          "value": "2"
-        },
-        {
-          "label": "Platforms",
-          "value": "3"
-        }
-      ],
-      "logo": "/assets/images/clients/cafe69-wordmark-dark.svg",
-      "logoLight": "/assets/images/clients/cafe69-wordmark-light.svg"
     },
     {
       "id": 13,
@@ -274,7 +235,7 @@
         "Prisma",
         "Supabase"
       ],
-      "liveUrl": "https://cupnguff.netlify.app/",
+      "liveUrl": "https://cupnguff.com.np/",
       "githubUrl": "",
       "status": "in-progress",
       "category": "web apps",
@@ -574,7 +535,7 @@
         "TypeScript",
         "Canvas API"
       ],
-      "liveUrl": "https://signature38.netlify.app/",
+      "liveUrl": "https://signature.aayushnp.com",
       "githubUrl": "https://github.com/Aayush-neupane/signature",
       "status": "completed",
       "category": "tools",
@@ -594,7 +555,7 @@
         "TypeScript",
         "Tailwind CSS"
       ],
-      "liveUrl": "https://auroratype.netlify.app/",
+      "liveUrl": "https://type-test.aayushnp.com",
       "githubUrl": "https://github.com/Aayush-neupane/typing-test",
       "status": "completed",
       "category": "tools",
@@ -616,7 +577,7 @@
         "Node.js",
         "Tailwind CSS"
       ],
-      "liveUrl": "https://fastest-fingerr.netlify.app/",
+      "liveUrl": "https://fastest-fingers.aayushnp.com",
       "githubUrl": "https://github.com/Aayush-neupane/Fastest-Finger",
       "status": "in-progress",
       "category": "games",

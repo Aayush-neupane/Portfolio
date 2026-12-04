@@ -305,7 +305,7 @@ export function renderAbout({ site, today }) {
           ${f.thumb ? `<source srcset="..${f.thumb}" type="image/avif" />` : ''}
           <img src="..${f.src}" alt="${esc(f.title)} — ${esc(f.location || 'Jhapa, Nepal')}" loading="lazy" decoding="async" />
         </picture>
-        <span class="frame-caption"><strong>${esc(f.title)}</strong> · ${esc(f.location || 'Jhapa, Nepal')}</span>
+        <span class="frame-caption"><strong>${esc(f.title)}</strong></span>
       </a>`
     )
     .join('\n        ');

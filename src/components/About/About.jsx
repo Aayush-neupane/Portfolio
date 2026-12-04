@@ -167,6 +167,14 @@ export default function About({ profile, whatsapp, sinceYear }) {
             <span className="text-text">{profile?.now || 'Shipping freelance web apps.'}</span>
           </p>
 
+          <a
+            data-reveal
+            href={withBase('/about/')}
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-text"
+          >
+            Read the full about page <span aria-hidden="true">→</span>
+          </a>
+
           <dl data-reveal className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {details(sinceYear).map((d) => (
               <div

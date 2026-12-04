@@ -260,6 +260,334 @@ ${(poem.stanzas || [])
 
   // Sitemap with one entry per project (dist-only; public source untouched).
   const today = new Date().toISOString().slice(0, 10);
+
+  // Dedicated About page: a stable, crawlable URL for name searches.
+  const aboutWork = [
+    { title: 'Pana', desc: 'Zero-code website builder', id: '11' },
+    { title: 'Sajilo Damak', desc: 'Services marketplace for Damak', id: '7' },
+    { title: 'Crystal Cabin Detailing', desc: 'Booking site for a Canadian detailing studio', id: '1' },
+    { title: 'Excurion', desc: 'Virtual classroom with a collaborative whiteboard', id: '3' },
+    { title: 'AURORA Cube', desc: '3D Rubik’s Cube studio', id: '9' },
+    { title: 'Signature', desc: 'Draw and export a transparent signature PNG', id: '114' },
+  ];
+  const year = today.slice(0, 4);
+  const aboutJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        '@id': `${SITE}/about/#page`,
+        url: `${SITE}/about/`,
+        name: 'About Aayush Neupane (Aayush NP)',
+        description:
+          'Aayush Neupane (Aayush NP) is a web and game developer from Jhapa, Nepal. React, TypeScript, Supabase, Unity and ESP32. See selected work and get in touch.',
+        inLanguage: 'en',
+        mainEntity: { '@id': `${SITE}/#person` },
+        isPartOf: { '@id': `${SITE}/#website` },
+        breadcrumb: { '@id': `${SITE}/about/#breadcrumb` },
+        dateModified: today,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${SITE}/about/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: 'About', item: `${SITE}/about/` },
+        ],
+      },
+      {
+        '@type': 'Person',
+        '@id': `${SITE}/#person`,
+        name: 'Aayush Neupane',
+        givenName: 'Aayush',
+        familyName: 'Neupane',
+        alternateName: ['Aayush NP', 'AayushNP', 'aayushnp', 'Aayush Neupane (Aayush NP)'],
+        jobTitle: 'Web & Game Developer',
+        description:
+          'Aayush Neupane, known online as Aayush NP (aayushnp), is a web and game developer from Jhapa, Nepal. He builds websites with React and TypeScript, games with Unity, and hardware projects with ESP32.',
+        image: `${SITE}/assets/images/profile/me.JPG`,
+        url: `${SITE}/`,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Jhapa',
+          addressRegion: 'Koshi',
+          addressCountry: 'NP',
+        },
+        homeLocation: { '@type': 'Place', name: 'Jhapa, Nepal' },
+        nationality: 'Nepali',
+        sameAs: [
+          'https://github.com/Aayush-neupane',
+          'https://www.linkedin.com/in/aayushnp/',
+          'https://www.instagram.com/aayushh.np',
+          'https://www.facebook.com/khatra.manxey.071129',
+        ],
+        knowsAbout: [
+          'React',
+          'TypeScript',
+          'Next.js',
+          'Node.js',
+          'Supabase',
+          'PostgreSQL',
+          'Unity',
+          'Three.js',
+          'ESP32',
+          'GSAP',
+          'Framer Motion',
+          'Tailwind CSS',
+        ],
+      },
+    ],
+  };
+  const aboutHtml = `<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<title>About Aayush Neupane (Aayush NP) — Web &amp; Game Developer, Jhapa, Nepal</title>
+<meta name="description" content="Aayush Neupane (Aayush NP) is a web and game developer from Jhapa, Nepal. React, TypeScript, Supabase, Unity and ESP32. See selected work and get in touch." />
+<link rel="canonical" href="${SITE}/about/" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="author" content="Aayush Neupane" />
+<meta name="theme-color" content="#060709" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Aayush NP — Aayush Neupane" />
+<meta property="og:title" content="About Aayush Neupane (Aayush NP) — Web &amp; Game Developer" />
+<meta property="og:description" content="Aayush Neupane (Aayush NP) is a web and game developer from Jhapa, Nepal. React, TypeScript, Supabase, Unity and ESP32." />
+<meta property="og:url" content="${SITE}/about/" />
+<meta property="og:image" content="${SITE}/assets/og/home.png" />
+<meta property="og:image:alt" content="Aayush Neupane (Aayush NP)" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="About Aayush Neupane (Aayush NP) — Web &amp; Game Developer" />
+<meta name="twitter:description" content="Aayush Neupane (Aayush NP) is a web and game developer from Jhapa, Nepal." />
+<meta name="twitter:image" content="${SITE}/assets/og/home.png" />
+<link rel="icon" type="image/png" href="../assets/images/profile/favicon.png" />
+<link rel="apple-touch-icon" href="../assets/images/profile/favicon.png" />
+<link rel="me" href="https://github.com/Aayush-neupane" />
+<link rel="me" href="https://www.linkedin.com/in/aayushnp/" />
+<link rel="me" href="https://www.instagram.com/aayushh.np" />
+<link rel="me" href="https://www.facebook.com/khatra.manxey.071129" />
+<script>try{var t=localStorage.getItem('an-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<script type="application/ld+json">${JSON.stringify(aboutJsonLd, null, 2)}</script>
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #0b0c0e; --panel: #121316; --text: #f0eee9; --muted: #9a9ca3;
+    --dim: #6b6e75; --line: #26282d; --accent: #e0603f; --glow: rgba(224, 96, 63, .13);
+  }
+  html[data-theme="light"] {
+    --bg: #f1e7d1; --panel: #f7efdd; --text: #292721; --muted: #6d675f;
+    --dim: #938b7d; --line: #d9c8a6; --accent: #b54a2c; --glow: rgba(181, 74, 44, .1);
+  }
+  @media (prefers-color-scheme: light) {
+    html:not([data-theme="dark"]) {
+      --bg: #f1e7d1; --panel: #f7efdd; --text: #292721; --muted: #6d675f;
+      --dim: #938b7d; --line: #d9c8a6; --accent: #b54a2c; --glow: rgba(181, 74, 44, .1);
+    }
+  }
+  html { color-scheme: dark light; }
+  body {
+    margin: 0; color: var(--text); background: radial-gradient(900px 420px at 85% -5%, var(--glow), transparent 60%), var(--bg);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; padding: 10px 16px; background: var(--accent);
+    color: #0b0c0e; font-weight: 700; z-index: 10;
+  }
+  .skip:focus { left: 16px; top: 16px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 24px 64px; }
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding-bottom: 20px; border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem;
+  }
+  .brand .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .brand .alias {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim);
+  }
+  nav { display: flex; gap: 18px; font-size: .82rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+  .hero {
+    display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px;
+    align-items: start; padding: 56px 0 8px;
+  }
+  .portrait { margin: 0; }
+  .portrait img {
+    width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block;
+    border-radius: 16px; border: 1px solid var(--line); background: var(--panel);
+  }
+  .portrait figcaption {
+    margin-top: 10px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
+  }
+  .eyebrow {
+    margin: 0 0 18px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent);
+  }
+  h1 {
+    margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+    font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: .98; letter-spacing: -.02em;
+  }
+  h1 .alias {
+    display: block; margin-top: 16px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: clamp(.66rem, 1.2vw, .82rem); letter-spacing: .24em; text-transform: uppercase; color: var(--muted);
+  }
+  .lead { max-width: 620px; margin: 22px 0 0; font-size: 1.1rem; color: var(--muted); }
+  .facts {
+    display: flex; flex-wrap: wrap; gap: 14px 28px; list-style: none; padding: 18px 0 0;
+    margin: 24px 0 0; border-top: 1px solid var(--line);
+  }
+  .facts span {
+    display: block; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
+  }
+  .facts strong { display: block; margin-top: 3px; font-size: .9rem; font-weight: 600; color: var(--text); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .button {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px;
+    background: var(--accent); color: #0b0c0e; font-size: .8rem; font-weight: 700; text-decoration: none;
+    border: 1px solid var(--accent);
+  }
+  .button.ghost { background: transparent; color: var(--accent); border-color: var(--line); }
+  .button:hover { filter: brightness(1.08); }
+  .section { margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--line); }
+  .section h2 {
+    margin: 0 0 18px; font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+    font-size: clamp(1.65rem, 3vw, 2.2rem); letter-spacing: -.01em;
+  }
+  .prose { max-width: 740px; color: var(--muted); }
+  .prose p { margin: 0 0 14px; }
+  .prose strong { color: var(--text); font-weight: 600; }
+  .prose a { color: var(--accent); text-underline-offset: 3px; }
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .work a {
+    display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--panel); text-decoration: none; transition: border-color .2s, transform .2s;
+  }
+  .work a:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .work .k {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .58rem;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+  }
+  .work .t { display: block; margin: 6px 0 3px; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; }
+  .work .d { display: block; font-size: .83rem; color: var(--muted); }
+  .more {
+    margin: 18px 0 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .more a { color: var(--accent); text-decoration: none; }
+  .social { display: flex; flex-wrap: wrap; gap: 10px 20px; list-style: none; padding: 0; margin: 0; }
+  .social a {
+    display: inline-block; padding-bottom: 4px; border-bottom: 1px solid var(--line);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+  }
+  .social a:hover { color: var(--accent); border-color: var(--accent); }
+  .footer {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim);
+  }
+  .footer a { color: var(--muted); text-decoration: none; }
+  .footer a:hover { color: var(--accent); }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
+    .portrait { max-width: 320px; }
+    .work { grid-template-columns: 1fr; }
+    .top { flex-direction: column; align-items: flex-start; }
+    .footer { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="${SITE}/"><span class="dot"></span>Aayush Neupane <span class="alias">(Aayush NP)</span></a>
+    <nav aria-label="Primary">
+      <a href="${SITE}/">Home</a>
+      <a href="${SITE}/#projects">Projects</a>
+      <a href="${SITE}/#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <figure class="portrait">
+        <img src="../assets/images/profile/me.JPG" alt="Portrait of Aayush Neupane" width="900" height="1200" fetchpriority="high" />
+        <figcaption>Jhapa, Nepal · 27.03°N / 87.87°E</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">About / 01</p>
+        <h1>Aayush Neupane <span class="alias">Aayush NP</span></h1>
+        <p class="lead">Web &amp; game developer from Jhapa, Nepal. I build fast, usable websites with React and TypeScript, games in Unity, and the occasional ESP32 hardware project.</p>
+        <ul class="facts">
+          <li><span>Based in</span><strong>Jhapa, Nepal</strong></li>
+          <li><span>Timezone</span><strong>UTC+05:45</strong></li>
+          <li><span>Experience</span><strong>4+ years</strong></li>
+          <li><span>Projects</span><strong>27+</strong></li>
+          <li><span>Status</span><strong>Open for freelance</strong></li>
+        </ul>
+        <div class="actions">
+          <a class="button" href="${SITE}/#projects">See selected work →</a>
+          <a class="button ghost" href="${SITE}/#contact">Get in touch →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>About</h2>
+      <div class="prose">
+        <p>I&apos;m <strong>Aayush Neupane</strong> — also known as <strong>Aayush NP</strong> — a web developer from Jhapa, Nepal. Since 2022 I&apos;ve been turning ideas into sites people actually use: a booking site for a Canadian detailing business, a virtual classroom platform, and a hardware control deck for a real RC build.</p>
+        <p>My bar is the unglamorous stuff: spacing, timing, error states, the words on the buttons. Every project on <a href="${SITE}/#projects">my portfolio</a> was held to it.</p>
+        <p>I build with <strong>React</strong>, <strong>TypeScript</strong>, <strong>Supabase</strong> and <strong>Tailwind CSS</strong>, make games in <strong>Unity</strong>, and tinker with <strong>ESP32</strong> and <strong>Three.js</strong>. I&apos;m open for freelance web and game projects and reply within about 24 hours.</p>
+        <p><strong>Now:</strong> shipping freelance web apps, learning offensive-security basics, and photographing streets, skies and gardens around Jhapa.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Selected work</h2>
+      <div class="work">
+        ${aboutWork
+          .map(
+            (p, i) =>
+              `<a href="${SITE}/project/${p.id}"><span class="k">0${i + 1}</span><span class="t">${p.title}</span><span class="d">${p.desc}</span></a>`
+          )
+          .join('\n        ')}
+      </div>
+      <p class="more"><a href="${SITE}/#projects">All projects →</a></p>
+    </section>
+
+    <section class="section">
+      <h2>Elsewhere</h2>
+      <ul class="social">
+        <li><a href="https://github.com/Aayush-neupane" target="_blank" rel="me noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/aayushnp/" target="_blank" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/aayushh.np" target="_blank" rel="me noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/khatra.manxey.071129" target="_blank" rel="me noopener">Facebook</a></li>
+        <li><a href="https://wa.me/9779862862023?text=Hi%20Aayush%2C%20I%20found%20your%20about%20page%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:theghostoftheuchiha38@gmail.com">Email</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>© ${year} Aayush Neupane (Aayush NP · aayushnp). All rights reserved.</p>
+    <p><a href="${SITE}/">aayushnp.com</a> · <a href="${SITE}/#contact">Open for freelance</a></p>
+  </footer>
+</div>
+</body>
+</html>`;
+  mkdirSync(join(root, 'dist', 'about'), { recursive: true });
+  writeFileSync(join(root, 'dist', 'about', 'index.html'), aboutHtml);
+
   const galUrls = [];
   try {
     const galPath = join(root, 'public', 'data', 'gallery.json');
@@ -280,6 +608,7 @@ ${(poem.stanzas || [])
   }
   const urls = [
     `  <url>\n    <loc>${SITE}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
+    `  <url>\n    <loc>${SITE}/about/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
     ...items.map(
       (p) =>
         `  <url>\n    <loc>${SITE}/project/${encodeURIComponent(String(p.id))}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`
@@ -325,6 +654,7 @@ ${(poem.stanzas || [])
     '',
     '## Links',
     `- Portfolio: ${SITE}/`,
+    `- About Aayush Neupane (Aayush NP): ${SITE}/about/`,
     '- GitHub: https://github.com/aayush-neupane',
     '- LinkedIn: https://www.linkedin.com/in/aayushnp/',
     '- Instagram: https://www.instagram.com/aayushh.np',
@@ -353,7 +683,7 @@ ${items
   )
   .join('\n')}
 </ul>
-<p><a href="${SITE}/#/projects">All projects</a> · <a href="${SITE}/#/gallery">Photography</a> · <a href="${SITE}/#/writing">Writing</a> · <a href="${SITE}/#about">About</a></p>
+<p><a href="${SITE}/#/projects">All projects</a> · <a href="${SITE}/about/">Full about page</a> · <a href="${SITE}/#/gallery">Photography</a> · <a href="${SITE}/#/writing">Writing</a> · <a href="${SITE}/#about">About</a></p>
 <h2>Elsewhere</h2>
 <p><a href="${SITE}/">aayushnp.com</a> · <a href="https://github.com/Aayush-neupane" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/aayushnp/" rel="me">LinkedIn</a> · <a href="https://www.instagram.com/aayushh.np" rel="me">Instagram</a> · <a href="https://www.facebook.com/khatra.manxey.071129" rel="me">Facebook</a> · <a href="mailto:theghostoftheuchiha38@gmail.com">Email</a></p>
 <p>Open for freelance web and game projects — replies within ~24 hours.</p>

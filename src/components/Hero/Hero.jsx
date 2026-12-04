@@ -79,18 +79,20 @@ export default function Hero({ profile, now, onProject, stats, projects = [] }) 
         <div className="order-2 lg:order-1">
           <div data-reveal className="relative">
             <h1 className="mt-4 font-syne text-[clamp(2.7rem,6.6vw,5.25rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-text xl:mt-6">
-              <span className="relative inline-block">{first}</span>{' '}
+              <span className="relative inline-block">
+                {first}
+                <span
+                  aria-hidden="true"
+                  className="hero-name-note pointer-events-none absolute left-1/2 top-[-0.7em] -translate-x-1/2 whitespace-nowrap font-mono text-[clamp(8px,0.9vw,12px)] font-semibold uppercase leading-none tracking-[0.2em] text-muted xl:tracking-[0.44em]"
+                >
+                  Design &amp; Development
+                </span>
+              </span>{' '}
               <em className="not-italic">
                 {restName.join(' ')}
                 <span className="text-accent">.</span>
               </em>
             </h1>
-            <span
-              aria-hidden="true"
-              className="hero-name-note pointer-events-none absolute left-[10%] top-[0.1em] whitespace-nowrap font-mono text-[clamp(8px,0.9vw,12px)] font-semibold uppercase leading-none tracking-[0.2em] text-muted max-md:mb-px max-md:pb-[1px] xl:left-[calc(10%-4px)] xl:tracking-[0.44em]"
-            >
-              Design &amp; Development
-            </span>
           </div>
           <div data-reveal className="mt-6 max-w-md">
             <p className="text-[0.98rem] font-medium leading-snug text-text">

@@ -330,14 +330,14 @@ export function renderAbout({ site, today }) {
 <meta property="og:title" content="About Aayush Neupane (Aayush NP) — Web &amp; Game Developer" />
 <meta property="og:description" content="Aayush Neupane (Aayush NP) is a web and game developer from Jhapa, Nepal. React, TypeScript, Supabase, Unity and ESP32." />
 <meta property="og:url" content="${site}/about/" />
-<meta property="og:image" content="${site}/assets/og/home.png" />
+<meta property="og:image" content="${site}/assets/og/home-v2.png" />
 <meta property="og:image:alt" content="Aayush Neupane (Aayush NP)" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="About Aayush Neupane (Aayush NP) — Web &amp; Game Developer" />
 <meta name="twitter:description" content="Aayush Neupane (Aayush NP) is a web and game developer from Jhapa, Nepal." />
-<meta name="twitter:image" content="${site}/assets/og/home.png" />
-<link rel="icon" type="image/png" href="../assets/images/profile/favicon.png" />
-<link rel="apple-touch-icon" href="../assets/images/profile/favicon.png" />
+<meta name="twitter:image" content="${site}/assets/og/home-v2.png" />
+<link rel="icon" type="image/png" href="../assets/images/profile/favicon-2.png" />
+<link rel="apple-touch-icon" href="../assets/images/profile/favicon-2.png" />
 <link rel="preload" href="../fonts/syne.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="../fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="../fonts/plus-jakarta.woff2" as="font" type="font/woff2" crossorigin />
@@ -355,6 +355,7 @@ export function renderAbout({ site, today }) {
   root.classList.add('js');
 
   var accents = {
+    crimson: { dark: 'oklch(0.65 0.18 25)', light: 'oklch(0.52 0.155 25)' },
     pink: { dark: 'oklch(0.72 0.15 8)', light: 'oklch(0.55 0.16 8)' },
     gold: { dark: 'oklch(0.76 0.12 85)', light: 'oklch(0.55 0.12 85)' },
     yellow: { dark: 'oklch(0.82 0.16 95)', light: 'oklch(0.60 0.15 95)' },
@@ -385,9 +386,9 @@ export function renderAbout({ site, today }) {
   * { box-sizing: border-box; }
   :root {
     --bg: #0b0c0e; --panel: #121316; --elevated: #17181c; --text: #f0eee9;
-    --muted: #9a9ca3; --dim: #6b6e75; --line: #26282d; --accent: #e0603f;
+    --muted: #9a9ca3; --dim: #6b6e75; --line: #26282d; --accent: oklch(0.65 0.18 25);
     --accent-contrast: #0b0c0e; --glow: color-mix(in srgb, var(--accent) 16%, transparent);
-    --grid-line: rgba(255, 255, 255, .035); --soft: rgba(224, 96, 63, .12);
+    --grid-line: rgba(255, 255, 255, .035); --soft: rgba(232, 88, 84, .12);
     --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -396,16 +397,16 @@ export function renderAbout({ site, today }) {
   }
   html[data-theme="light"] {
     --bg: #f1e7d1; --panel: #f7efdd; --elevated: #f5edda; --text: #292721;
-    --muted: #6d675f; --dim: #938b7d; --line: #d9c8a6; --accent: #b54a2c;
+    --muted: #6d675f; --dim: #938b7d; --line: #d9c8a6; --accent: oklch(0.52 0.155 25);
     --accent-contrast: #ffffff;
-    --grid-line: rgba(41, 39, 33, .055); --soft: rgba(181, 74, 44, .1);
+    --grid-line: rgba(41, 39, 33, .055); --soft: rgba(177, 58, 56, .1);
   }
   @media (prefers-color-scheme: light) {
     html:not([data-theme="dark"]) {
       --bg: #f1e7d1; --panel: #f7efdd; --elevated: #f5edda; --text: #292721;
-      --muted: #6d675f; --dim: #938b7d; --line: #d9c8a6; --accent: #b54a2c;
+      --muted: #6d675f; --dim: #938b7d; --line: #d9c8a6; --accent: oklch(0.52 0.155 25);
       --accent-contrast: #ffffff;
-      --grid-line: rgba(41, 39, 33, .055); --soft: rgba(181, 74, 44, .1);
+      --grid-line: rgba(41, 39, 33, .055); --soft: rgba(177, 58, 56, .1);
     }
   }
   html { color-scheme: dark light; scroll-behavior: smooth; }

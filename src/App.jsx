@@ -534,7 +534,7 @@ export default function App() {
       syncHead({
         description: 'Official portfolio of Aayush Neupane (Aayush NP), a web and game developer from Jhapa, Nepal. React, TypeScript, Unity. Open for freelance.',
         url: `${origin}${basePath}`,
-        image: abs('/assets/images/profile/logo.jpg'),
+        image: abs('/assets/og/home-v2.png'),
         type: 'website',
       });
       syncProjectJsonLd(null);

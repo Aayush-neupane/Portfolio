@@ -87,7 +87,7 @@ export default function TextReveal3D({ text, eyebrow, emphasis = [], support, ac
             data-support
             type="button"
             onClick={action.onClick}
-            className="mt-7 inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast shadow-[0_16px_40px_-18px_var(--color-accent)] transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
           >
             {action.label}
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

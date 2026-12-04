@@ -347,7 +347,7 @@ ${(poem.stanzas || [])
   const homePath = join(root, 'dist', 'index.html');
   if (existsSync(homePath)) {
     const html = readFileSync(homePath, 'utf8');
-    const fallback = `<div id="root"><main style="max-width:48rem;margin:0 auto;padding:2rem 1.5rem;font-family:system-ui,sans-serif;line-height:1.6">
+    const fallback = `<div id="root"><main class="seo-fallback" style="max-width:48rem;margin:0 auto;padding:2rem 1.5rem;font-family:system-ui,sans-serif;line-height:1.6">
 <h1>Aayush Neupane (Aayush NP)</h1>
 <p><strong>Aayush Neupane</strong> — also known as <strong>Aayush NP</strong> or <strong>aayushnp</strong> — is a web and game developer based in Jhapa, Nepal. He builds websites with React, TypeScript and Supabase, games in Unity, and embedded electronics with ESP32. Open for freelance web projects.</p>
 <h2>About Aayush NP</h2>

@@ -16,7 +16,7 @@ const esc = (s) =>
 
 const aboutWork = [
   { title: 'Pana', desc: 'Zero-code website builder', tag: 'Web app', img: 'pana.webp', id: '11' },
-  { title: 'Sajilo Damak', desc: 'Services marketplace for Damak', tag: 'Marketplace', img: 'sajilo-damak.webp', id: '7' },
+  { title: 'Sajilo Damak', desc: 'Services marketplace for Damak', tag: 'Marketplace', img: 'sajilo-damak-2.webp', id: '7' },
   { title: 'Crystal Cabin Detailing', desc: 'Booking site for a Canadian detailing studio', tag: 'Client work', img: 'crystalcabin-detailing.webp', id: '1' },
   { title: 'Excurion', desc: 'Virtual classroom with a collaborative whiteboard', tag: 'Ed-tech', img: 'excurion.webp', id: '3' },
   { title: 'AURORA Cube', desc: '3D Rubik’s Cube studio', tag: 'Game / 3D', img: 'cube.webp', id: '9' },

@@ -123,7 +123,7 @@ ${cardDims}<meta name="twitter:card" content="summary_large_image" />
         const id = encodeURIComponent(String(f.id));
         const pretty = `${SITE}/gallery/${id}`;
         const title = `${f.title || 'Photo'} | Aayush Neupane`;
-        const desc = f.story || f.title || 'A photograph by Aayush Neupane.';
+        const desc = f.title || 'A photograph by Aayush Neupane.';
         const card = `assets/og/gallery-${String(f.id).replace(/[^A-Za-z0-9_-]+/g, '-')}.jpg`;
         const hasCard = existsSync(join(root, 'public', card));
         const img = hasCard

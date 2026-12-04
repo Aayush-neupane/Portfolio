@@ -458,7 +458,6 @@ export default function App() {
         ? galleryPhotos.find((p) => String(p.id) === String(galleryPhotoId))
         : null;
       const photoDesc =
-        photo?.story ||
         'Photo gallery of Aayush Neupane: streets, skies, gardens, heritage and night frames.';
       const photoTitle = photo ? `${photo.title} | Aayush Neupane` : headTitle;
       const pageUrl = photo

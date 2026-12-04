@@ -27,7 +27,7 @@ function PhotoShareButton({ photo }) {
     <span onClick={(e) => e.stopPropagation()}>
       <ShareMenu
         title={`${photo.title} | Aayush Neupane`}
-        text={photo.story || photo.title}
+        text={photo.title}
         url={url}
         imageSrc={photo.src}
         layout="icon"
@@ -110,11 +110,6 @@ export function PhotoFrame({ photo, index, onOpen, className, imgClass, dimmed, 
             <p className={`truncate font-display leading-snug text-text transition-colors duration-200 group-hover:text-accent ${large ? 'text-3xl md:text-4xl' : compact ? 'text-base' : 'text-2xl'}`}>{photo.title}</p>
           </div>
         </div>
-        {photo.story && !hideStory && !compact && (
-          <p className={`mt-2 line-clamp-2 leading-relaxed text-muted transition-opacity duration-300 ${large ? 'max-w-2xl md:text-base' : 'text-sm'} ${dimmed ? 'opacity-50' : 'opacity-100'}`}>
-            {photo.story}
-          </p>
-        )}
       </div>
     </button>
   );
@@ -161,11 +156,6 @@ export function Lightbox({ photo, onClose, onPrev, onNext, pos, total, onInquire
   };
 
   if (!photo) return null;
-  const exifLine = photo.exif
-    ? [photo.exif.camera, photo.exif.focal, photo.exif.aperture, photo.exif.shutter, photo.exif.iso]
-        .filter(Boolean)
-        .join(' · ')
-    : '';
   // Portaled to <body> so no ancestor stacking context can ever trap the
   // overlay beneath the fixed navbar. Exit animations still work: presence
   // is tracked by component, not by DOM location.
@@ -241,19 +231,6 @@ export function Lightbox({ photo, onClose, onPrev, onNext, pos, total, onInquire
         onClick={(e) => e.stopPropagation()}
       >
         <p className="font-display text-xl text-white md:text-2xl">{photo.title}</p>
-        {photo.story && (
-          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-white/75">
-            {photo.story}
-          </p>
-        )}
-        {exifLine && (
-          <p
-            aria-label="Camera settings"
-            className="mt-3 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-white/45"
-          >
-            {exifLine}
-          </p>
-        )}
         {onInquire && (
           <button
             type="button"

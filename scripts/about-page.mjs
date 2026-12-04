@@ -79,7 +79,7 @@ const aboutFaqs = [
   },
   {
     q: 'How do I contact Aayush Neupane?',
-    a: 'Email theghostoftheuchiha38@gmail.com or message him on WhatsApp at +977 9862862023. You can also use the contact form at aayushnp.com/#contact.',
+    a: 'Email contact@aayushnp.com or message him on WhatsApp at +977 9862862023. You can also use the contact form at aayushnp.com/#contact.',
   },
   {
     q: 'What is aayushnp.com?',
@@ -120,7 +120,7 @@ export function renderAbout({ site, today }) {
     { label: 'Instagram', handle: '@aayushh.np', href: 'https://www.instagram.com/aayushh.np', me: true },
     { label: 'Facebook', handle: 'khatra.manxey.071129', href: 'https://www.facebook.com/khatra.manxey.071129', me: true },
     { label: 'WhatsApp', handle: '+977 9862862023', href: 'https://wa.me/9779862862023?text=Hi%20Aayush%2C%20I%20found%20your%20about%20page%20and%20want%20to%20discuss%20a%20project.', me: false },
-    { label: 'Email', handle: 'theghostoftheuchiha38@gmail.com', href: 'mailto:theghostoftheuchiha38@gmail.com', me: false },
+    { label: 'Email', handle: 'contact@aayushnp.com', href: 'mailto:contact@aayushnp.com', me: false },
   ];
 
   const jsonLd = {
@@ -839,7 +839,7 @@ export function renderAbout({ site, today }) {
       <div class="faq-grid" data-reveal>
         <aside class="faq-aside">
           <p>Still curious? Send a note with what you&apos;re building and where you&apos;re stuck.</p>
-          <a class="button ghost" href="mailto:theghostoftheuchiha38@gmail.com">Ask me directly <span aria-hidden="true">→</span></a>
+          <a class="button ghost" href="mailto:contact@aayushnp.com">Ask me directly <span aria-hidden="true">→</span></a>
         </aside>
         <div class="faq-list">
           ${faqItems}
@@ -869,10 +869,10 @@ export function renderAbout({ site, today }) {
       <h2>Let&apos;s build <em>something.</em></h2>
       <p>Open for freelance web and game projects. Tell me what you&apos;re making — I reply within about 24 hours.</p>
       <div class="actions">
-        <a class="button" href="mailto:theghostoftheuchiha38@gmail.com">Email Aayush <span aria-hidden="true">→</span></a>
+        <a class="button" href="mailto:contact@aayushnp.com">Email Aayush <span aria-hidden="true">→</span></a>
         <a class="button ghost" href="https://wa.me/9779862862023?text=Hi%20Aayush%2C%20I%20found%20your%20about%20page%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">→</span></a>
       </div>
-      <p class="contact-meta"><a href="mailto:theghostoftheuchiha38@gmail.com">theghostoftheuchiha38@gmail.com</a><br /><a href="https://wa.me/9779862862023" target="_blank" rel="noopener">+977 9862862023</a> · Jhapa, Nepal</p>
+      <p class="contact-meta"><a href="mailto:contact@aayushnp.com">contact@aayushnp.com</a><br /><a href="https://wa.me/9779862862023" target="_blank" rel="noopener">+977 9862862023</a> · Jhapa, Nepal</p>
     </div>
   </section>
 </main>

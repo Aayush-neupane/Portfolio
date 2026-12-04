@@ -148,7 +148,7 @@ export default function Contact({ profile, social, whatsapp, draft, onSentClear 
       }
       return;
     }
-    const to = social?.email || profile?.email || 'theghostoftheuchiha38@gmail.com';
+    const to = social?.email || profile?.email || 'contact@aayushnp.com';
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
         method: 'POST',

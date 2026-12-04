@@ -1,4 +1,4 @@
-import { ArrowUp, Facebook, Github, Instagram, Linkedin } from 'lucide-react';
+import { ArrowUp, Facebook, Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { scrollToTarget, scrollToTop } from '../../utils/scroll.js';
 import LogoMark from '../Logo/LogoMark.jsx';
 
@@ -9,7 +9,7 @@ const SITEMAP = [
   { label: 'Services', href: '#services' },
   { label: 'Resume', href: '#resume' },
   { label: 'Gallery', href: '#/gallery', route: true },
-  { label: 'Writing', href: '#/writing', route: true },
+  { label: 'Blogs', href: '#/writing', route: true },
   { label: 'Colophon', href: '#/colophon', route: true },
   { label: 'Contact', href: '#contact' },
 ];
@@ -102,15 +102,24 @@ export default function Footer() {
             </a>{' '}
             <span className="whitespace-nowrap">(Aayush NP · aayushnp)</span>. All rights reserved.
           </p>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-elevated px-4 py-2.5 text-xs font-medium text-muted transition-colors duration-200 hover:border-linestrong hover:text-accent"
-          >
-            Top
-            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a
+              href="mailto:contact@aayushnp.com"
+              className="inline-flex items-center gap-1.5 font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              contact@aayushnp.com
+            </a>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-elevated px-4 py-2.5 text-xs font-medium text-muted transition-colors duration-200 hover:border-linestrong hover:text-accent"
+            >
+              Top
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

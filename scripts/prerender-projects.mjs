@@ -327,7 +327,7 @@ ${(poem.stanzas || [])
     '## Photography',
     `- Gallery of street, sky and garden photography: ${SITE}/#/gallery`,
     '',
-    '## Writing',
+    '## Blogs',
     `- Notes on seeing, making, and attention: ${SITE}/#/writing`,
     ...poemList.map((poem) => `- ${poem.title}: ${poem.loc}`),
     '',
@@ -362,7 +362,7 @@ ${items
   )
   .join('\n')}
 </ul>
-<p><a href="${SITE}/#/projects">All projects</a> · <a href="${SITE}/about/">Full about page</a> · <a href="${SITE}/#/gallery">Photography</a> · <a href="${SITE}/#/writing">Writing</a> · <a href="${SITE}/#about">About</a></p>
+<p><a href="${SITE}/#/projects">All projects</a> · <a href="${SITE}/about/">Full about page</a> · <a href="${SITE}/#/gallery">Photography</a> · <a href="${SITE}/#/writing">Blogs</a> · <a href="${SITE}/#about">About</a></p>
 <h2>Elsewhere</h2>
 <p><a href="${SITE}/">aayushnp.com</a> · <a href="https://github.com/Aayush-neupane" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/aayushnp/" rel="me">LinkedIn</a> · <a href="https://www.instagram.com/aayushh.np" rel="me">Instagram</a> · <a href="https://www.facebook.com/khatra.manxey.071129" rel="me">Facebook</a> · <a href="mailto:contact@aayushnp.com">Email</a></p>
 <p>Open for freelance web and game projects — replies within ~24 hours.</p>

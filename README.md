@@ -1,3 +1,5 @@
-# Live Demo
+# Aayush NP — Portfolio
 
-https://aayushnp.netlify.app
+Live: https://aayushnp.com
+
+Deploy: `npm run deploy` (Cloudflare Pages)

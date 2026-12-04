@@ -69,7 +69,7 @@ export default function PoemPage({ poem, prev, next, onBack, onOpen }) {
           className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-muted transition-colors hover:text-accent"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          All writing
+          All blogs
         </a>
 
         <header className="mt-10">

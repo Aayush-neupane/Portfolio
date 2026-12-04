@@ -58,7 +58,7 @@ export default function WritingPage({ onBack, onOpen }) {
         </a>
 
         <p className="mt-10 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
-          Writing
+          Blogs
         </p>
         <h1 className="mt-4 font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-[1.02] text-text">
           Notes on <em className="italic text-accent">seeing.</em>

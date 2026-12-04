@@ -51,7 +51,7 @@ function fontPreload(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), fontPreload(), cloudflare()],
-  // Relative base: works at a domain root (Netlify) and under a subpath
+  // Relative base: works at a domain root (Cloudflare Pages) and under a subpath
   // (GitHub Pages /Portfolio/) without rebuilding.
   base: './',
   build: {

@@ -14,7 +14,7 @@ const FALLBACK_LINKS = [
   { id: 'services', label: 'Services', href: '#services' },
   { id: 'resume', label: 'Resume', href: '#resume' },
   { id: 'gallery', label: 'Gallery', href: '#/gallery' },
-  { id: 'writing', label: 'Writing', href: '#/writing' },
+  { id: 'writing', label: 'Blogs', href: '#/writing' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 

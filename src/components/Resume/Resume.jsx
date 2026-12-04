@@ -205,91 +205,9 @@ export default function Resume({ data }) {
           </div>
         </section>
 
-        {(d.projects || []).length > 0 && (
-          <section className="mt-20 border-t border-border pt-10 md:mt-24">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <SectionLabel>02 / Selected work</SectionLabel>
-                <h3 data-reveal className="mt-4 font-display text-3xl leading-tight text-text">
-                  Things I have shipped.
-                </h3>
-              </div>
-              <a
-                data-reveal
-                href="#projects"
-                className="group inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent"
-              >
-                All projects
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              {d.projects.map((project, i) => (
-                <a
-                  key={project.title}
-                  data-reveal
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-2xl border border-border bg-elevated p-6 transition duration-200 hover:-translate-y-1 hover:border-accent/50"
-                >
-                  <div>
-                    <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <h4 className="mt-4 font-display text-2xl leading-snug text-text transition-colors group-hover:text-accent">
-                      {project.title}
-                    </h4>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">{project.description}</p>
-                  </div>
-                  <div className="mt-6">
-                    {project.tech && project.tech.length > 0 && (
-                      <p className="font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.1em] text-accent">
-                        {project.tech.join(' · ')}
-                      </p>
-                    )}
-                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-muted transition-colors group-hover:text-accent">
-                      Visit project
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {(d.skills || []).length > 0 && (
-          <section className="mt-20 border-t border-border pt-10 md:mt-24">
-            <div className="grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-16">
-              <div className="lg:sticky lg:top-24 lg:self-start">
-                <SectionLabel>03 / Toolkit</SectionLabel>
-                <h3 data-reveal className="mt-4 font-display text-3xl leading-tight text-text">
-                  What I build
-                  <br />
-                  with.
-                </h3>
-              </div>
-              <dl className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-                {d.skills.map((group) => (
-                  <div key={group.label} data-reveal>
-                    <dt className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-accent">
-                      {group.label}
-                    </dt>
-                    <dd className="mt-2 text-sm leading-relaxed text-muted">
-                      {group.items.join(' · ')}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </section>
-        )}
-
         <div className="mt-20 grid gap-12 border-t border-border pt-10 md:mt-24 lg:grid-cols-2 lg:gap-16">
           <section>
-            <SectionLabel>04 / Education</SectionLabel>
+            <SectionLabel>02 / Education</SectionLabel>
             <h3 data-reveal className="mt-4 font-display text-3xl leading-tight text-text">
               Foundations.
             </h3>
@@ -316,7 +234,7 @@ export default function Resume({ data }) {
 
           {(d.certifications || []).length > 0 && (
             <section>
-              <SectionLabel>05 / Awards</SectionLabel>
+              <SectionLabel>03 / Awards</SectionLabel>
               <h3 data-reveal className="mt-4 font-display text-3xl leading-tight text-text">
                 A few wins.
               </h3>

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Briefcase, Clock, Layers, MessageCircle, Rocket, Sparkles, Terminal } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Clock, Layers, Mail, MessageCircle, Rocket, Sparkles, Terminal } from 'lucide-react';
 import { HELLO_PATH } from './HelloPath.js';
 import { withBase } from '../../utils/paths.js';
 
@@ -946,9 +946,8 @@ export default function MacBook({
                 {stage !== 'wallpaper' ? (
                   <div
                     className={`hero-intro${stage === 'welcome' ? ' is-welcome' : ''}${deskHidden ? ' is-hidden' : ''}`}
-                    aria-hidden="true"
                   >
-                    <svg className="hero-intro-hello" viewBox="0 -750 1690 820">
+                    <svg className="hero-intro-hello" viewBox="0 -750 1690 820" aria-hidden="true">
                       <defs>
                         <mask id="hello-reveal">
                           <rect className="hero-intro-mask" x="0" y="-780" width="1800" height="880" fill="white" />
@@ -971,10 +970,18 @@ export default function MacBook({
                       </p>
                     ) : null}
                     {stage === 'welcome' && welcomeText.length === WELCOME.length ? (
-                      <p className="hero-intro-facts">
-                        {factsText}
-                        <span className="hero-laptop-caret" />
-                      </p>
+                      <>
+                        <p className="hero-intro-facts">
+                          {factsText}
+                          <span className="hero-laptop-caret" />
+                        </p>
+                        {!deskHidden ? (
+                          <a className="hero-intro-email" href="mailto:contact@aayushnp.com">
+                            <Mail aria-hidden="true" />
+                            contact@aayushnp.com
+                          </a>
+                        ) : null}
+                      </>
                     ) : null}
                   </div>
                 ) : null}

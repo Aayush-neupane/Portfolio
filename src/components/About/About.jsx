@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Facebook, Instagram, MessageCircle } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Facebook, Instagram, Mail, MessageCircle } from 'lucide-react';
 import { withBase } from '../../utils/paths.js';
 import SmartImage from '../Loader/SmartImage.jsx';
 
@@ -73,6 +73,7 @@ function Portrait() {
 
 export default function About({ profile, whatsapp, sinceYear }) {
   const rootRef = useRef(null);
+  const email = profile?.email || 'contact@aayushnp.com';
 
   useEffect(() => {
     const root = rootRef.current;
@@ -147,6 +148,23 @@ export default function About({ profile, whatsapp, sinceYear }) {
               })()}
             </ul>
           </nav>
+
+          <a
+            data-reveal
+            href={`mailto:${email}?subject=${encodeURIComponent('Project inquiry from your portfolio')}`}
+            className="group mt-6 flex items-center justify-between gap-4 rounded-xl border border-accent/30 bg-accent-soft/40 px-5 py-4 transition duration-200 hover:border-accent/60 hover:bg-accent-soft"
+          >
+            <span className="min-w-0">
+              <span className="flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-accent">
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                Prefer email?
+              </span>
+              <span className="mt-1.5 block truncate font-display text-xl text-text transition-colors group-hover:text-accent sm:text-2xl">
+                {email}
+              </span>
+            </span>
+            <ArrowUpRight className="h-5 w-5 shrink-0 text-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
         </div>
 
         <div>

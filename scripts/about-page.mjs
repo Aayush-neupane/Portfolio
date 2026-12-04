@@ -468,6 +468,15 @@ export function renderAbout({ site, today }) {
   .button:hover { filter: brightness(1.08); transform: translateY(-1px); }
   .button.ghost { background: transparent; color: var(--accent); border-color: var(--line); }
   .button.ghost:hover { border-color: var(--accent); }
+  .email-card { display: flex; align-items: center; gap: 14px; max-width: 420px; margin-top: 22px; padding: 14px 16px; border: 1px solid color-mix(in oklch, var(--accent) 32%, var(--line)); border-radius: 14px; background: var(--soft); text-decoration: none; transition: border-color .2s, background .2s; }
+  .email-card:hover { border-color: var(--accent); background: color-mix(in oklch, var(--accent) 15%, transparent); }
+  .email-card-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 1px solid color-mix(in oklch, var(--accent) 30%, transparent); border-radius: 10px; color: var(--accent); }
+  .email-card-icon svg { width: 17px; height: 17px; }
+  .email-card-copy { min-width: 0; }
+  .email-card-label { display: block; font-family: var(--font-mono); font-size: .54rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .email-card-address { display: block; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-size: clamp(1.1rem, 2.2vw, 1.45rem); color: var(--text); }
+  .email-card:hover .email-card-address { color: var(--accent); }
+  .email-card-arrow { margin-left: auto; flex: none; color: var(--accent); font-family: var(--font-mono); }
   .clients { margin: 34px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); line-height: 1.9; }
   .clients strong { margin-right: 10px; color: var(--muted); font-weight: 400; }
   .portrait-card { position: relative; justify-self: end; width: 100%; max-width: 410px; margin: 0; }
@@ -678,6 +687,16 @@ export function renderAbout({ site, today }) {
           <a class="button" href="#work">See selected work <span aria-hidden="true">↓</span></a>
           <a class="button ghost" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
         </div>
+        <a class="email-card" data-reveal href="mailto:contact@aayushnp.com">
+          <span class="email-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </span>
+          <span class="email-card-copy">
+            <span class="email-card-label">Prefer email?</span>
+            <span class="email-card-address">contact@aayushnp.com</span>
+          </span>
+          <span class="email-card-arrow" aria-hidden="true">↗</span>
+        </a>
         <p class="clients"><strong>Selected clients</strong>Pana / DMK Group · Crystal Cabin · Cup &amp; Guff · Excurion</p>
       </div>
       <figure class="portrait-card" data-reveal>

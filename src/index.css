@@ -1646,6 +1646,40 @@ html.light .hero-laptop-lip {
   width: 0.3cqw;
   margin-left: 0.4cqw;
 }
+.hero-intro-email {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-top: 20cqw;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7cqw;
+  padding: 0.7cqw 1.4cqw;
+  border: 1px solid oklch(1 0 0 / 0.32);
+  border-radius: 999px;
+  background: oklch(0 0 0 / 0.32);
+  backdrop-filter: blur(0.6cqw);
+  -webkit-backdrop-filter: blur(0.6cqw);
+  font: 500 2.2cqw/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: oklch(0.97 0.01 80);
+  text-decoration: none;
+  text-shadow: 0 0.1cqw 0.3cqw oklch(0 0 0 / 0.8);
+  pointer-events: auto;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.hero-intro-email svg {
+  width: 2.5cqw;
+  height: 2.5cqw;
+  flex: none;
+}
+.hero-intro-email:hover,
+.hero-intro-email:focus-visible {
+  color: #fff;
+  border-color: color-mix(in oklch, var(--color-accent) 65%, white);
+  background: oklch(0 0 0 / 0.45);
+}
 /* an app is open: the greeting steps back so the window has the screen */
 .hero-intro.is-hidden {
   opacity: 0;
@@ -2077,6 +2111,7 @@ html.light .tone::after {
   .hero-term-body { font-size: 8px; }
   .hero-intro-welcome { font-size: 16px; }
   .hero-intro-facts { font-size: 10px; }
+  .hero-intro-email { font-size: 8px; }
 }
 
 /* Keep the display visible on touch devices regardless of lid/intro state:

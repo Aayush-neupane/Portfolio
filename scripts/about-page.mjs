@@ -397,8 +397,14 @@ export function renderAbout({ site, today }) {
 
   .top { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); }
   .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
-  .brand { display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none; font-family: var(--font-syne); font-weight: 700; font-size: .95rem; letter-spacing: -.02em; white-space: nowrap; }
-  .brand-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); align-self: center; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--font-syne); font-weight: 700; font-size: .95rem; letter-spacing: -.02em; white-space: nowrap; }
+  .brand-mark {
+    display: block; flex: none; width: 26px; height: 26px; background: var(--text);
+    -webkit-mask: url('../assets/images/profile/logo.svg') center / contain no-repeat;
+    mask: url('../assets/images/profile/logo.svg') center / contain no-repeat;
+    transition: background .2s;
+  }
+  .brand:hover .brand-mark { background: var(--accent); }
   .brand-alias { font-family: var(--font-mono); font-size: .55rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); font-weight: 400; }
   .top nav { display: flex; align-items: center; gap: 22px; font-size: .8rem; }
   .top nav a { color: var(--muted); text-decoration: none; transition: color .2s; }
@@ -559,6 +565,7 @@ export function renderAbout({ site, today }) {
 
   .footer { padding: 26px 0 34px; }
   .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--font-mono); font-size: .54rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  .footer-mark { display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; background: var(--dim); }
   .footer a { color: var(--muted); text-decoration: none; }
   .footer a:hover { color: var(--accent); }
 
@@ -613,7 +620,7 @@ export function renderAbout({ site, today }) {
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="${site}/"><span class="brand-dot"></span>Aayush Neupane <span class="brand-alias">(Aayush NP)</span></a>
+    <a class="brand" href="${site}/"><span class="brand-mark" aria-hidden="true"></span>Aayush Neupane <span class="brand-alias">(Aayush NP)</span></a>
     <nav aria-label="Primary">
       <a href="${site}/">Home</a>
       <a href="#about" aria-current="page">About</a>
@@ -845,7 +852,7 @@ export function renderAbout({ site, today }) {
 </main>
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p>© ${year} Aayush Neupane (Aayush NP · aayushnp). All rights reserved.</p>
+    <p><span class="brand-mark footer-mark" aria-hidden="true"></span>© ${year} Aayush Neupane (Aayush NP · aayushnp). All rights reserved.</p>
     <p><a href="${site}/">aayushnp.com</a> · <a href="#main">Back to top ↑</a></p>
   </div>
 </footer>

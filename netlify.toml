@@ -2,6 +2,14 @@
 # dashboard on purpose: this file only controls headers so it can never
 # break an existing build configuration.
 
+# The old Netlify URL is a duplicate of the live portfolio. Send every path
+# (and its accumulated search authority) to the canonical domain.
+[[redirects]]
+  from = "/*"
+  to = "https://aayushnp.com/:splat"
+  status = 301
+  force = true
+
 # Versioned build output (Vite hashes filenames): cache for a year.
 [[headers]]
   for = "/assets/*"
